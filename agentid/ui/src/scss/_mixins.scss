@@ -1,0 +1,79 @@
+@use "variables" as *;
+
+@mixin card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $spacing-6;
+  box-shadow: $shadow-card;
+}
+
+@mixin card-hover {
+  transition: border-color 0.2s, box-shadow 0.2s;
+  &:hover {
+    border-color: $border-hover;
+  }
+}
+
+@mixin tier-colour($tier) {
+  @if $tier == "Elite"    { color: $tier-elite;    }
+  @if $tier == "Verified" { color: $tier-verified; }
+  @if $tier == "Trusted"  { color: $tier-trusted;  }
+  @if $tier == "Reliable" { color: $tier-reliable; }
+  @if $tier == "Scout"    { color: $tier-scout;    }
+}
+
+@mixin progress-bar($colour: $signal-1) {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    background: $colour;
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+@mixin chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: 2px $spacing-2;
+  border-radius: 999px;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@mixin score-ring($size: 120px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

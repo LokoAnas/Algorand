@@ -1,0 +1,78 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-8;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.logoBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.logo {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+
+.agentIdLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $text-muted;
+  line-height: 1;
+  padding-left: 3px;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+  padding-top: 2px;
+}
+
+.sectionTitle {
+  font-size: $text-md;
+  font-weight: 600;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: $spacing-4;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: $spacing-6;
+  align-items: start;
+}
+
+.comparison {}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

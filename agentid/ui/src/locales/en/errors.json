@@ -1,0 +1,8 @@
+{
+  "agent_not_found": "Agent not registered on AgentID contract",
+  "rpc_unavailable": "Algorand RPC unavailable — check your connection",
+  "contract_read_failed": "Contract read failed — App ID may not be set",
+  "invalid_address": "Invalid Algorand address (must be 58 characters, A–Z, 2–7)",
+  "score_too_low": "Trust score too low — seller floor not met",
+  "unknown": "An unexpected error occurred"
+}

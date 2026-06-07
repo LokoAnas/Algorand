@@ -1,0 +1,263 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-8;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.refreshBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-muted;
+  border-bottom: 1px solid $border;
+  padding-bottom: $spacing-2;
+}
+
+.errorBanner {
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+// ── Cards ─────────────────────────────────────────────────────────────────────
+.card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.cardTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+  padding-bottom: $spacing-2;
+  border-bottom: 1px solid $border;
+  margin-bottom: $spacing-1;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-2;
+}
+
+.boxCountRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+// ── Field rows ────────────────────────────────────────────────────────────────
+.fieldRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-3;
+  padding: $spacing-1 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  &:last-child { border-bottom: none; }
+}
+
+.fieldLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  flex-shrink: 0;
+  min-width: 110px;
+}
+
+.fieldValue {
+  font-size: $text-sm;
+  color: $text-secondary;
+  text-align: right;
+  word-break: break-all;
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: $text-xs;
+}
+
+// ── Raw state ─────────────────────────────────────────────────────────────────
+.rawState {
+  border-top: 1px solid $border;
+  padding-top: $spacing-3;
+  margin-top: $spacing-2;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-1;
+}
+
+.rawTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+  margin-bottom: $spacing-2;
+}
+
+// ── Lookup ────────────────────────────────────────────────────────────────────
+.quickBtns {
+  display: flex;
+  gap: $spacing-2;
+  flex-wrap: wrap;
+}
+
+.quickBtn {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $tier-elite;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+.lookupForm {
+  display: flex;
+  gap: $spacing-2;
+}
+
+.lookupInput {
+  flex: 1;
+  padding: $spacing-3 $spacing-4;
+  background: $bg-input;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: $text-sm;
+  transition: border-color 0.2s;
+  &:focus { outline: none; border-color: $tier-verified; }
+  &::placeholder { color: $text-muted; }
+}
+
+.lookupBtn {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: #000;
+  background: $tier-verified;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+// ── Agent result ─────────────────────────────────────────────────────────────
+.agentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.agentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+}
+
+.agentGridDanger {
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: $radius-md;
+  padding: $spacing-3;
+  background: rgba(239, 68, 68, 0.04);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+
+  &::before {
+    content: "⚠ CAUTION FLAG SET — dispute ratio exceeded threshold";
+    grid-column: 1 / -1;
+    font-size: $text-xs;
+    font-weight: 700;
+    color: #ef4444;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding-bottom: $spacing-2;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+  }
+}
+
+.signalsCard { gap: $spacing-3; }
+
+// ── Signal bars ───────────────────────────────────────────────────────────────
+.signalRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.signalLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.signalTrack {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.signalFill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.signalVal {
+  font-size: $text-xs;
+  font-family: $font-mono;
+  color: $text-muted;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}

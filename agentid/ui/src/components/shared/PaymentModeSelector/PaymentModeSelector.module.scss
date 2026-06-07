@@ -1,0 +1,93 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $text-muted;
+  white-space: nowrap;
+}
+
+// ── Toggle container ──────────────────────────────────────────────────────────
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+// ── Individual chip ───────────────────────────────────────────────────────────
+.chip {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(.chipActive) {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.chipLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.chipNet {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+// ── USDC chip ─────────────────────────────────────────────────────────────────
+.chipUsdc {
+  .chipLabel { color: $text-secondary; }
+  .chipNet   { color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+}
+
+.chipUsdc.chipActive {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.35);
+
+  .chipLabel { color: #60a5fa; }
+  .chipNet   { color: #f59e0b; background: rgba(245, 158, 11, 0.15); }
+}
+
+// ── EURD chip ─────────────────────────────────────────────────────────────────
+.chipEurd {
+  .chipLabel { color: $text-secondary; }
+  .chipNet   { color: #10b981; background: rgba(16, 185, 129, 0.12); }
+}
+
+.chipEurd.chipActive {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+
+  .chipLabel { color: #34d399; }
+  .chipNet   { color: #10b981; background: rgba(16, 185, 129, 0.15); }
+}
+
+// ── Testnet / Mainnet net badge colours (reused in chipNet) ──────────────────
+.chipNetTestnet { color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+.chipNetMainnet { color: #10b981; background: rgba(16, 185, 129, 0.12); }

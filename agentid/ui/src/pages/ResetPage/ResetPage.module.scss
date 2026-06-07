@@ -1,0 +1,188 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: #ef4444;
+}
+
+.warningBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  color: #fca5a5;
+  line-height: 1.6;
+  strong { color: #ef4444; }
+}
+
+.warningIcon {
+  font-size: $text-lg;
+  flex-shrink: 0;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+}
+
+.impactCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.impactTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.impactList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.impactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-2;
+  font-size: $text-xs;
+  color: $text-secondary;
+  line-height: 1.5;
+  span { flex-shrink: 0; font-weight: 700; margin-top: 1px; }
+}
+
+.bad  span { color: #ef4444; }
+.good span { color: #10b981; }
+
+// ── Confirm card ──────────────────────────────────────────────────────────────
+.confirmCard {
+  background: $bg-card;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: $radius-md;
+  padding: $spacing-6;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  align-items: flex-start;
+}
+
+.confirmTitle {
+  font-size: $text-md;
+  font-weight: 700;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.confirmInstr {
+  font-size: $text-sm;
+  color: $text-secondary;
+}
+
+.code {
+  font-family: $font-mono;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  padding: 1px $spacing-2;
+  border-radius: $radius-sm;
+  font-weight: 700;
+}
+
+.confirmInput {
+  padding: $spacing-3 $spacing-4;
+  background: $bg-input;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: $text-md;
+  font-weight: 700;
+  width: 280px;
+  letter-spacing: 0.1em;
+  transition: border-color 0.2s;
+  &:focus { outline: none; border-color: #ef4444; }
+  &::placeholder { color: $text-muted; font-weight: 400; letter-spacing: 0; }
+}
+
+.inputReady {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.resetBtn {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $text-muted;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: $spacing-3 $spacing-8;
+  border-radius: $radius-md;
+  transition: all 0.2s;
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+.resetBtnActive {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.1);
+  &:hover { background: rgba(239, 68, 68, 0.18); }
+}
+
+.successMsg {
+  font-size: $text-sm;
+  color: #10b981;
+}
+
+.errorMsg {
+  font-size: $text-sm;
+  color: #ef4444;
+}
+
+// ── Terminal ──────────────────────────────────────────────────────────────────
+.terminalSection { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: $text-muted;
+}
+
+.terminalWrap {
+  height: 300px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border;
+}

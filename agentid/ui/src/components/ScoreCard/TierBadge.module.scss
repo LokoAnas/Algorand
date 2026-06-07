@@ -1,0 +1,29 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  justify-content: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.name {}
+
+.fee {
+  font-size: $text-xs;
+  font-weight: 600;
+  opacity: 0.8;
+}

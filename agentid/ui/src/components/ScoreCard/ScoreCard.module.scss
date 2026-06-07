@@ -1,0 +1,36 @@
+@use "@/scss/variables" as *;
+@use "@/scss/mixins" as *;
+
+.card {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  animation: fade-in 0.4s ease-out;
+}
+
+.elite {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.caution {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: $radius-sm;
+  padding: $spacing-2 $spacing-3;
+  font-size: $text-xs;
+  color: #ef4444;
+  font-weight: 600;
+  margin-bottom: $spacing-3;
+  text-align: center;
+}
+
+.footer {
+  margin-top: $spacing-4;
+  text-align: center;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}

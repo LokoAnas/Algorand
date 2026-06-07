@@ -1,0 +1,130 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  padding: $spacing-3 0;
+  border-top: 1px solid $border;
+  margin-top: $spacing-3;
+}
+
+// ── EURO pill (active state — gold) ──────────────────────────────────────────
+.euroPill {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(245, 166, 35, 0.1);
+  border: 1px solid rgba(245, 166, 35, 0.4);
+  border-radius: $radius-sm;
+}
+
+.euroDot {
+  width: 8px;
+  height: 8px;
+  background: #f5a623;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(245, 166, 35, 0.7);
+}
+
+.euroLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: #f5a623;
+  letter-spacing: 0.02em;
+}
+
+.euroPartner {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: rgba(245, 166, 35, 0.75);
+}
+
+// ── Sandbox pill (active state — purple) ──────────────────────────────────────
+.sandboxPill {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  border-radius: $radius-sm;
+}
+
+.sandboxDot {
+  width: 8px;
+  height: 8px;
+  background: #8b5cf6;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sandboxLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: #c4b5fd;
+}
+
+.sandboxSub {
+  font-size: $text-xs;
+  color: rgba(196, 181, 253, 0.65);
+}
+
+// ── Genesis pill ─────────────────────────────────────────────────────────────
+.genesis {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: $radius-sm;
+}
+
+.genesisDot {
+  width: 8px;
+  height: 8px;
+  background: $tier-elite;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-glow 2s infinite;
+}
+
+.genesisLabel {
+  font-size: $text-xs;
+  color: $tier-elite;
+  font-weight: 600;
+}
+
+// ── Inactive inline flags ─────────────────────────────────────────────────────
+.inlineFlag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 $spacing-1;
+}
+
+.inlineFlagLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.inlineFlagValue {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.dim {
+  color: $text-muted;
+  opacity: 0.6;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}

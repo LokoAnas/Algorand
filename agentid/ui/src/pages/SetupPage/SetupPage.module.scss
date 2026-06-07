@@ -1,0 +1,112 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: $spacing-4; }
+.title  { font-size: $text-2xl; font-weight: 800; color: $text-primary; }
+.subtitle { font-size: $text-sm; color: $text-muted; margin-top: $spacing-1; }
+
+.headerRight { flex-shrink: 0; }
+
+.refreshBtn {
+  font-size: $text-sm; font-weight: 600; color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35); padding: $spacing-2 $spacing-4; border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+// ── Overall banner ────────────────────────────────────────────────────────────
+.overallBanner {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  border-radius: $radius-md;
+  border: 1px solid;
+  strong { color: $text-primary; display: block; font-size: $text-sm; }
+}
+.bannerReady    { background: rgba(16, 185, 129, 0.07); border-color: rgba(16, 185, 129, 0.3); }
+.bannerNotReady { background: rgba(239, 68, 68, 0.07);  border-color: rgba(239, 68, 68, 0.3);  }
+
+.bannerDot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dotGreen  { background: #10b981; box-shadow: 0 0 6px #10b981; }
+.dotRed    { background: #ef4444; }
+
+.bannerSub { font-size: $text-xs; color: $text-muted; margin-top: 2px; display: block; }
+
+.errorBanner {
+  padding: $spacing-3 $spacing-4; border-radius: $radius-md; font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5;
+}
+
+// ── Sections ─────────────────────────────────────────────────────────────────
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid $border; padding-bottom: $spacing-2;
+}
+
+.sectionTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: $text-muted;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+.badgeOk      { font-size: 10px; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 3px; }
+.badgeMissing { font-size: 10px; font-weight: 700; color: #ef4444; background: rgba(239,68,68,0.1);  padding: 2px 6px; border-radius: 3px; }
+
+// ── Var rows ──────────────────────────────────────────────────────────────────
+.varList { display: flex; flex-direction: column; gap: 1px; border-radius: $radius-md; overflow: hidden; border: 1px solid $border; }
+
+.varRow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: $spacing-2 $spacing-4; background: $bg-card;
+  &:nth-child(even) { background: $bg-card-2; }
+  &:hover { background: rgba(255,255,255,0.02); }
+}
+.varRowMissing { border-left: 2px solid #ef4444; }
+
+.varLeft  { display: flex; flex-direction: column; gap: 2px; }
+.varRight { display: flex; align-items: center; gap: $spacing-3; flex-shrink: 0; }
+
+.varLabel { font-size: $text-sm; color: $text-primary; font-weight: 500; }
+.varKey   { font-size: $text-xs; font-family: $font-mono; color: $text-muted; }
+
+.requiredBadge { font-size: 9px; font-weight: 700; color: $text-muted; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.varStatus { font-size: $text-xs; font-family: $font-mono; font-weight: 700; min-width: 60px; text-align: right; }
+.varSet    { color: #10b981; }
+.varMissing { color: #ef4444; }
+
+// ── Next steps ────────────────────────────────────────────────────────────────
+.nextSteps { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.stepRow {
+  display: flex; align-items: center; gap: $spacing-4;
+  padding: $spacing-3 $spacing-4; background: $bg-card;
+  border: 1px solid $border; border-radius: $radius-md;
+}
+
+.stepNum {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255,255,255,0.06); color: $text-muted;
+  font-size: $text-xs; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.stepCmd {
+  font-family: $font-mono; font-size: $text-sm; color: $tier-elite;
+  background: rgba(245,158,11,0.08); padding: 2px $spacing-2; border-radius: $radius-sm;
+  white-space: nowrap; flex-shrink: 0;
+}
+
+.stepDesc { font-size: $text-xs; color: $text-muted; }

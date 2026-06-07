@@ -1,0 +1,7 @@
+{
+  "Scout":    { "desc": "Basic resources only. No fee discount.", "fee": "0.30%" },
+  "Reliable": { "desc": "Standard resources. 0.15% fee tier.", "fee": "0.15%" },
+  "Trusted":  { "desc": "Premium resources. 0.10% fee tier.", "fee": "0.10%" },
+  "Verified": { "desc": "All resources. 0.05% fee. Can endorse others.", "fee": "0.05%" },
+  "Elite":    { "desc": "Everything + governance voting weight.", "fee": "0.05%" }
+}

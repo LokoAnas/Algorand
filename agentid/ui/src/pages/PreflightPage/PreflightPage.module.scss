@@ -1,0 +1,175 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-4;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+  margin-top: $spacing-1;
+}
+
+.runBtn {
+  font-size: $text-sm;
+  font-weight: 800;
+  color: #000;
+  background: $tier-elite;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+  letter-spacing: 0.04em;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+// ── Summary banner ────────────────────────────────────────────────────────────
+.summary {
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  font-weight: 700;
+}
+
+.summaryPass {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+}
+
+.summaryFail {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+// ── Check list ────────────────────────────────────────────────────────────────
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  border-bottom: 1px solid $border;
+  transition: background 0.15s;
+  &:last-child { border-bottom: none; }
+}
+
+.row_pass    { background: rgba(16, 185, 129, 0.03); }
+.row_fail    { background: rgba(239, 68, 68, 0.04); }
+.row_warn    { background: rgba(245, 158, 11, 0.04); }
+.row_running { background: rgba(245, 158, 11, 0.03); }
+.row_idle    {}
+
+.icon {
+  font-size: $text-md;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+.icon_pass    { color: #10b981; }
+.icon_fail    { color: #ef4444; }
+.icon_warn    { color: #f59e0b; }
+.icon_running { color: #f59e0b; animation: spin 1s linear infinite; display: inline-block; }
+.icon_idle    { color: $text-muted; }
+
+.checkInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checkLabel {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.checkMsg {
+  font-size: $text-xs;
+  color: $text-muted;
+  font-family: $font-mono;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(245, 158, 11, 0.2);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+// ── Help block ────────────────────────────────────────────────────────────────
+.helpBlock {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+}
+
+.helpTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+  margin-bottom: $spacing-3;
+}
+
+.helpList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+
+  li {
+    font-size: $text-sm;
+    color: $text-secondary;
+    line-height: 1.5;
+    padding-left: $spacing-3;
+    border-left: 2px solid $border;
+  }
+
+  strong { color: $text-primary; }
+  code { font-family: $font-mono; font-size: $text-xs; color: $tier-elite; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

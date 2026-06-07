@@ -1,0 +1,142 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: $spacing-4; }
+.title  { font-size: $text-2xl; font-weight: 800; color: $text-primary; }
+.subtitle { font-size: $text-sm; color: $text-muted; margin-top: $spacing-1; }
+
+.headerRight { display: flex; align-items: center; gap: $spacing-3; flex-shrink: 0; }
+
+.refreshBtn {
+  font-size: $text-sm; font-weight: 600; color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35); padding: $spacing-2 $spacing-4; border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.blockInfo {
+  display: flex; align-items: center; gap: $spacing-2;
+  font-size: $text-sm; color: $text-muted;
+}
+
+.blockNum { color: $text-primary; font-family: $font-mono; }
+
+.errorBanner {
+  padding: $spacing-3 $spacing-4; border-radius: $radius-md; font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5;
+}
+
+// ── Member grid ───────────────────────────────────────────────────────────────
+.memberGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-4;
+}
+
+.memberCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid #8b5cf6;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.cardActive   { }
+.cardInactive { opacity: 0.65; }
+
+.memberHeader {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.memberLabel { font-size: $text-md; font-weight: 800; color: #8b5cf6; }
+
+.activeBadge {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 3px;
+}
+.badgeActive  { color: #10b981; background: rgba(16,185,129,0.12); }
+.badgeExpired { color: $text-muted; background: rgba(255,255,255,0.06); }
+
+.addrRow {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.addrMono { font-family: $font-mono; font-size: $text-xs; color: $text-muted; }
+.loraLink  { font-size: $text-xs; font-weight: 600; color: $tier-verified; &:hover { opacity: 0.75; } }
+
+.scoreRow {
+  display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-3;
+}
+
+.scoreBlock {
+  display: flex; flex-direction: column; gap: 4px;
+  background: $bg-card-2; border-radius: $radius-sm; padding: $spacing-3;
+}
+
+.scoreLabel {
+  font-size: $text-xs; font-weight: 700; color: $text-muted; letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: $spacing-1;
+}
+
+.scoreNum { font-size: $text-2xl; font-weight: 800; color: $text-primary; font-variant-numeric: tabular-nums; }
+
+// ── Ring ──────────────────────────────────────────────────────────────────────
+.ring { flex-shrink: 0; }
+
+.ringRow {
+  display: flex; align-items: center; gap: $spacing-4;
+}
+
+.ringDetails { display: flex; flex-direction: column; gap: $spacing-2; flex: 1; }
+
+.ringDetail { display: flex; flex-direction: column; gap: 2px; }
+
+.detailLabel {
+  font-size: $text-xs; color: $text-muted; font-weight: 600;
+  display: flex; align-items: center; gap: $spacing-1;
+}
+
+.detailValue {
+  font-family: $font-mono; font-size: $text-sm; color: $text-secondary; font-weight: 700;
+}
+
+.notConfigured { font-size: $text-sm; color: $text-muted; font-style: italic; }
+
+// ── Explainer ─────────────────────────────────────────────────────────────────
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $text-muted;
+  border-bottom: 1px solid $border; padding-bottom: $spacing-2;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+.explainerCard {
+  background: $bg-card; border: 1px solid $border; border-radius: $radius-md;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.explainerRow {
+  padding: $spacing-4;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  &:last-child { border-bottom: none; }
+}
+
+.explainerQ {
+  font-size: $text-sm; font-weight: 700; color: #8b5cf6; margin-bottom: $spacing-2;
+  display: flex; align-items: flex-start; gap: $spacing-2;
+}
+
+.explainerA { font-size: $text-sm; color: $text-secondary; line-height: 1.6; }

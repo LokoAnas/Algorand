@@ -1,0 +1,194 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; flex-direction: column; gap: $spacing-1; }
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+}
+
+// ── Agent cards ───────────────────────────────────────────────────────────────
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $spacing-4;
+}
+
+.agentCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid transparent;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  transition: border-color 0.3s;
+}
+
+.agentCardRunning {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.agentHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-3;
+}
+
+.agentName {
+  display: block;
+  font-size: $text-md;
+  font-weight: 800;
+}
+
+.agentTarget {
+  display: block;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.seedBtn {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: var(--accent, #10b981);
+  border: 1px solid color-mix(in srgb, var(--accent, #10b981) 40%, transparent);
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s, background 0.2s;
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #10b981) 12%, transparent); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.seedBtnRunning {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+// ── Phase list ────────────────────────────────────────────────────────────────
+.phaseList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.phaseItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-2;
+}
+
+.phaseNum {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  font-size: 10px;
+  font-weight: 700;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.phaseText {
+  font-size: $text-xs;
+  color: $text-secondary;
+  line-height: 1.5;
+}
+
+// ── Bulk row ──────────────────────────────────────────────────────────────────
+.bulkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-4;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+}
+
+.bulkInfo { display: flex; flex-direction: column; gap: 2px; }
+
+.bulkLabelRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.bulkLabel {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.bulkDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.bulkBtn {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: #000;
+  background: $tier-elite;
+  padding: $spacing-2 $spacing-6;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+// ── Terminal ──────────────────────────────────────────────────────────────────
+.terminalSection { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.terminalWrap {
+  height: 380px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}

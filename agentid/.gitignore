@@ -1,0 +1,24 @@
+# Secrets
+contracts/.env
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.venv/
+*.egg-info/
+
+# Node
+**/node_modules/
+ui/dist/
+ui/.vite/
+
+# Build artifacts
+contracts/artifacts/*.puya.map
+
+# Runtime
+.dev-logs/
+*.log
+
+# OS
+.DS_Store

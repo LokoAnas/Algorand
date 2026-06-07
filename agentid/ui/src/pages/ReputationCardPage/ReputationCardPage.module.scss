@@ -1,0 +1,68 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-8;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-3;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f59e0b, #14b8a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.inputSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.desc {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.6;
+}
+
+.clear {
+  font-size: $text-xs;
+  color: $text-muted;
+  align-self: flex-start;
+  &:hover { color: $text-primary; }
+}
+
+.cardWrapper {
+  animation: fade-in 0.4s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}

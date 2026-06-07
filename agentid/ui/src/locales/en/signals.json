@@ -1,0 +1,27 @@
+{
+  "finality_rate": {
+    "name": "Settlement Finality Rate",
+    "weight": "25%",
+    "desc": "Fraction of initiated payments that settled on-chain"
+  },
+  "counterparty_diversity": {
+    "name": "Counterparty Diversity",
+    "weight": "20%",
+    "desc": "Number of unique agents transacted with (log-scaled)"
+  },
+  "time_weighted": {
+    "name": "Time-Weighted Activity",
+    "weight": "20%",
+    "desc": "Recent settlements weighted more than old ones (e^-λt decay)"
+  },
+  "endorsement": {
+    "name": "Stake-Weighted Endorsement",
+    "weight": "20%",
+    "desc": "High-reputation agents backing this agent with staked ALGO"
+  },
+  "dispute_ratio": {
+    "name": "Dispute Ratio",
+    "weight": "10%",
+    "desc": "Fraction of received payments that were disputed"
+  }
+}

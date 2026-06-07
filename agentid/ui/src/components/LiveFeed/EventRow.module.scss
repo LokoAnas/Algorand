@@ -1,0 +1,39 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  padding: 6px $spacing-3;
+  border-radius: $radius-sm;
+  background: rgba(255,255,255,0.03);
+  animation: feed-slide-in 0.3s ease-out;
+}
+
+.chip {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.addr {
+  font-size: $text-xs;
+  font-family: monospace;
+  color: $text-secondary;
+  flex: 1;
+}
+
+.delta {
+  font-size: $text-xs;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@keyframes feed-slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}

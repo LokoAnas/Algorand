@@ -1,0 +1,172 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+  margin-top: $spacing-1;
+}
+
+.refreshBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-4;
+}
+
+.card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid transparent;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  transition: border-color 0.2s;
+}
+
+.cardLow {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.roleLabel {
+  font-size: $text-sm;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.fundedBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.funded     { color: #10b981; background: rgba(16, 185, 129, 0.12); }
+.unfunded   { color: #ef4444; background: rgba(239, 68, 68, 0.12);  }
+
+.cardBadgeRow { display: flex; align-items: center; gap: $spacing-2; }
+.barRow       { display: flex; align-items: center; gap: $spacing-2; }
+.fundRow      { display: flex; align-items: center; gap: $spacing-2; }
+
+.addressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-2;
+}
+
+.addressMono {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $text-secondary;
+}
+
+.explorerLink {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $tier-verified;
+  &:hover { opacity: 0.75; }
+}
+
+.balanceRow {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-2;
+}
+
+.balanceNum {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceUnit {
+  font-size: $text-sm;
+  color: $text-muted;
+  font-weight: 600;
+}
+
+.algoBar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.algoBarFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.errorMsg {
+  font-size: $text-xs;
+  color: #ef4444;
+  font-family: $font-mono;
+}
+
+.fundBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $tier-reliable;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+  &:hover { opacity: 0.75; }
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-12;
+  color: $text-muted;
+  font-size: $text-sm;
+}
+
+.emptyHint {
+  margin-top: $spacing-2;
+  font-size: $text-xs;
+  code { font-family: $font-mono; color: $tier-elite; }
+}

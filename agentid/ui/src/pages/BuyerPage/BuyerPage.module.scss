@@ -1,0 +1,236 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: $spacing-4; }
+.title  { font-size: $text-2xl; font-weight: 800; color: $text-primary; }
+.subtitle { font-size: $text-sm; color: $text-muted; margin-top: $spacing-1; max-width: 600px; line-height: 1.5; }
+
+// ── Payment mode banner ───────────────────────────────────────────────────────
+.modeBanner {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  border: 1px solid;
+  margin-bottom: -$spacing-2;
+}
+
+.modeBannerUsdc {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.modeBannerEurd {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.modeBannerLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex: 1;
+}
+
+.modeIcon {
+  font-size: $text-xl;
+  font-weight: 800;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+}
+
+.modeName {
+  display: block;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.modeNet {
+  display: block;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 1px;
+}
+
+.modeEndpoint {
+  font-size: $text-xs;
+  font-family: $font-mono;
+  color: $text-muted;
+  background: rgba(255,255,255,0.04);
+  padding: 2px $spacing-2;
+  border-radius: 3px;
+  border: 1px solid $border;
+  flex-shrink: 0;
+}
+
+// ── Control card ──────────────────────────────────────────────────────────────
+.controlCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid $tier-reliable;
+  border-radius: $radius-md;
+  padding: $spacing-6;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.statusDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotRunning {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.dotIdle {
+  background: $text-muted;
+}
+
+.statusLabel {
+  font-size: $text-md;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.btnRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+}
+
+.startBtn {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: #000;
+  background: $tier-reliable;
+  padding: $spacing-3 $spacing-8;
+  border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.startBtnRunning {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.errorMsg { font-size: $text-sm; color: #ef4444; }
+
+// ── Sections ──────────────────────────────────────────────────────────────────
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: $text-muted;
+  border-bottom: 1px solid $border; padding-bottom: $spacing-2;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+// ── Phases ────────────────────────────────────────────────────────────────────
+.phaseGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phaseCard {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-3 $spacing-4;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+}
+
+.phaseNum {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.12);
+  color: $tier-reliable;
+  font-size: $text-xs;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phaseLabel {
+  flex: 1;
+  font-size: $text-sm;
+  color: $text-secondary;
+}
+
+// ── Prerequisites ─────────────────────────────────────────────────────────────
+.prereqList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prereqRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-2 $spacing-4;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+}
+
+.prereqDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $text-muted;
+  flex-shrink: 0;
+}
+
+.prereqLabel {
+  flex: 1;
+  font-size: $text-sm;
+  color: $text-secondary;
+}
+
+// ── Terminal ──────────────────────────────────────────────────────────────────
+.terminalWrap {
+  height: 380px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

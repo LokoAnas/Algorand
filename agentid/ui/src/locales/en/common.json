@@ -1,0 +1,15 @@
+{
+  "score": "Score",
+  "tier": "Tier",
+  "settlements": "Settlements",
+  "disputes": "Disputes",
+  "stake": "Builder Stake",
+  "fee_rate": "Fee Rate",
+  "lookup": "Lookup",
+  "dashboard": "Dashboard",
+  "loading": "Loading...",
+  "error": "Error",
+  "retry": "Retry",
+  "view_on_lora": "View on Lora ↗",
+  "network": "Network"
+}

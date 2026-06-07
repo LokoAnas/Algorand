@@ -1,0 +1,226 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: $spacing-4; }
+.title  { font-size: $text-2xl; font-weight: 800; color: $text-primary; }
+.subtitle { font-size: $text-sm; color: $text-muted; margin-top: $spacing-1; }
+.code { font-family: $font-mono; background: rgba(255,255,255,0.06); padding: 1px $spacing-1; border-radius: 3px; font-size: $text-xs; }
+
+.headerRight { display: flex; align-items: center; gap: $spacing-3; flex-shrink: 0; }
+
+.refreshBtn {
+  font-size: $text-sm; font-weight: 600; color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35); padding: $spacing-2 $spacing-4; border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.urlBar {
+  display: flex; align-items: center; gap: $spacing-3;
+  padding: $spacing-3 $spacing-4; background: $bg-card; border: 1px solid $border; border-radius: $radius-md;
+}
+
+.urlMethod {
+  font-size: $text-xs; font-weight: 800; color: #10b981;
+  background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+  padding: 2px $spacing-2; border-radius: $radius-sm;
+}
+
+.urlPath { font-family: $font-mono; font-size: $text-sm; color: $text-secondary; flex: 1; }
+
+.errorBanner {
+  padding: $spacing-3 $spacing-4; border-radius: $radius-md; font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5;
+}
+
+// ── Summary card ─────────────────────────────────────────────────────────────
+.summaryCard {
+  background: $bg-card; border: 1px solid $border; border-radius: $radius-md; overflow: hidden;
+}
+
+.summaryRow {
+  display: flex; align-items: flex-start; gap: $spacing-4; padding: $spacing-3 $spacing-4;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  &:last-child { border-bottom: none; }
+}
+
+.summaryLabel {
+  font-size: $text-xs; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+  color: $text-muted; min-width: 130px; flex-shrink: 0;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+.summaryValue { font-size: $text-sm; color: $text-secondary; flex: 1; }
+.mono { font-family: $font-mono; font-size: $text-xs; }
+
+// ── Payment modes grid ────────────────────────────────────────────────────────
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-4;
+}
+
+.modeCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  transition: border-color 0.15s;
+}
+
+.modeCardUsdc.modeCardActive  { border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.04); }
+.modeCardEurd.modeCardActive  { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.04); }
+
+.modeCardTop {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.modeAsset {
+  font-size: $text-md;
+  font-weight: 800;
+  color: $text-primary;
+  flex: 1;
+}
+
+.modeNetBadge {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px $spacing-2;
+  border-radius: 999px;
+}
+
+.modeNetTestnet { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+.modeNetMainnet { color: #10b981; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); }
+
+.modeActivePill {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.modeCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: $spacing-2;
+}
+
+.modeStat {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.modeStatLabel {
+  font-size: $text-xs;
+  color: $text-muted;
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.modeStatValue {
+  font-size: $text-xs;
+  color: $text-secondary;
+}
+
+.modeReady {
+  font-size: $text-xs;
+  font-weight: 700;
+}
+
+.modeReadyOk   { color: #10b981; }
+.modeReadyWarn { color: #f59e0b; }
+
+// ── Routes ────────────────────────────────────────────────────────────────────
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: $text-muted;
+  border-bottom: 1px solid $border; padding-bottom: $spacing-2;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+.routeList { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.routeCard {
+  background: $bg-card; border: 1px solid $border; border-radius: $radius-md;
+  padding: $spacing-4; display: flex; flex-direction: column; gap: $spacing-2;
+  transition: border-color 0.15s;
+}
+
+.routeCardActive { border-color: rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.03); }
+.routeCardActive.routeCardEurd { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.03); }
+
+.routeNetBadge {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px $spacing-1; border-radius: 3px;
+}
+.routeNetTestnet { color: #f59e0b; background: rgba(245,158,11,0.1); }
+.routeNetMainnet { color: #10b981; background: rgba(16,185,129,0.1); }
+
+.routeActivePill {
+  font-size: 9px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 3px;
+}
+
+.priceBadgeEurd {
+  color: #34d399;
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.3);
+}
+
+.routeWarn { font-size: $text-xs; color: #f59e0b; font-weight: 600; }
+.routeNote { font-size: $text-xs; color: $text-muted; font-style: italic; }
+
+.routeTop {
+  display: flex; align-items: center; gap: $spacing-3;
+}
+
+.routeMethod {
+  font-size: $text-xs; font-weight: 800; color: #10b981;
+  background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+  padding: 2px $spacing-2; border-radius: $radius-sm;
+}
+
+.routePath { font-family: $font-mono; font-size: $text-sm; color: $text-primary; flex: 1; }
+
+.routeMeta { display: flex; align-items: center; gap: $spacing-3; }
+
+.priceBadge {
+  font-size: $text-xs; font-weight: 700; color: $tier-elite;
+  background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3);
+  padding: 2px $spacing-2; border-radius: $radius-sm;
+  display: flex; align-items: center; gap: $spacing-1;
+}
+
+.routeDesc { font-size: $text-xs; color: $text-muted; }
+
+// ── Raw JSON ──────────────────────────────────────────────────────────────────
+.rawJson {
+  background: $bg-base; border: 1px solid $border; border-radius: $radius-sm;
+  padding: $spacing-4; font-family: $font-mono; font-size: $text-xs; color: #a5f3fc;
+  overflow-x: auto; max-height: 400px; overflow-y: auto; white-space: pre; margin: 0;
+  scrollbar-width: thin;
+}

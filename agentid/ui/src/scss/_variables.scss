@@ -1,0 +1,70 @@
+// ── Tier colours ──────────────────────────────────────────────────────────────
+$tier-scout:    #9ca3af; // grey-400
+$tier-reliable: #3b82f6; // blue-500
+$tier-trusted:  #8b5cf6; // violet-500
+$tier-verified: #14b8a6; // teal-500
+$tier-elite:    #f59e0b; // amber-500
+
+$tier-scout-bg:    rgba(156, 163, 175, 0.12);
+$tier-reliable-bg: rgba(59,  130, 246, 0.12);
+$tier-trusted-bg:  rgba(139, 92,  246, 0.12);
+$tier-verified-bg: rgba(20,  184, 166, 0.12);
+$tier-elite-bg:    rgba(245, 158, 11,  0.12);
+
+// ── Signal bar colours ────────────────────────────────────────────────────────
+$signal-1: #10b981; // finality   — emerald
+$signal-2: #3b82f6; // diversity  — blue
+$signal-3: #8b5cf6; // decay      — violet
+$signal-4: #f59e0b; // endorsement — amber
+$signal-5: #ef4444; // dispute    — red (low = good, shown inverted)
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+$spacing-1:  4px;
+$spacing-2:  8px;
+$spacing-3:  12px;
+$spacing-4:  16px;
+$spacing-6:  24px;
+$spacing-8:  32px;
+$spacing-12: 48px;
+$spacing-16: 64px;
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$radius-xl: 28px;
+
+// ── Typography ────────────────────────────────────────────────────────────────
+$font-sans:  "Inter", "Segoe UI", system-ui, sans-serif;
+$font-mono:  "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+$text-xs:  11px;
+$text-sm:  13px;
+$text-md:  15px;
+$text-lg:  17px;
+$text-xl:  20px;
+$text-2xl: 24px;
+$text-3xl: 32px;
+$text-4xl: 48px;
+$text-5xl: 72px;
+
+// ── Colours ───────────────────────────────────────────────────────────────────
+$bg-base:    #0a0f1a;
+$bg-card:    #111827;
+$bg-card-2:  #1a2235;
+$bg-input:   #1f2937;
+$border:     rgba(255, 255, 255, 0.08);
+$border-hover: rgba(255, 255, 255, 0.16);
+
+$text-primary:   #f9fafb;
+$text-secondary: #9ca3af;
+$text-muted:     #6b7280;
+
+$score-low:   #ef4444;
+$score-mid:   #f59e0b;
+$score-good:  #10b981;
+$score-great: #3b82f6;
+$score-elite: #f59e0b;
+
+// ── Shadows ───────────────────────────────────────────────────────────────────
+$shadow-card:  0 4px 24px rgba(0, 0, 0, 0.4);
+$shadow-elite: 0 0 40px rgba(245, 158, 11, 0.15);

@@ -1,0 +1,13 @@
+@use "@/scss/variables" as *;
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $text-xs;
+  color: $tier-verified;
+  font-weight: 600;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.7; }
+}

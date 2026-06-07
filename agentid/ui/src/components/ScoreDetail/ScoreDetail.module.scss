@@ -1,0 +1,115 @@
+@use "@/scss/variables" as *;
+
+.root {
+  padding: $spacing-3 $spacing-4 $spacing-8;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: $spacing-3;
+  gap: $spacing-4;
+}
+
+.scoreCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+// ── Sparkline ─────────────────────────────────────────────────────────────────
+.sparklineWrap {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.sparklineLabel {
+  font-size: 10px;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+.sparkline {
+  display: block;
+  opacity: 0.85;
+}
+
+.sparklineCount {
+  font-size: 10px;
+  color: $text-muted;
+  font-family: $font-mono;
+  white-space: nowrap;
+}
+
+.agentLabel {
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.address {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 3px;
+}
+
+.section {
+  margin-top: $spacing-3;
+  padding-top: $spacing-3;
+  border-top: 1px solid $border;
+}
+
+// ── Partner chip row ─────────────────────────────────────────────────────────
+.partnerRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  margin-top: $spacing-4;
+  padding-top: $spacing-4;
+  border-top: 1px solid $border;
+}
+
+%chipBase {
+  display: inline-flex;
+  align-items: center;
+  font-size: $text-xs;
+  font-weight: 700;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  border: 1px solid;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.chipEuro {
+  @extend %chipBase;
+  color: #f5a623;
+  background: rgba(245, 166, 35, 0.1);
+  border-color: rgba(245, 166, 35, 0.4);
+  box-shadow: 0 0 8px rgba(245, 166, 35, 0.12);
+}
+
+.chipStake {
+  @extend %chipBase;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.chipSandbox {
+  @extend %chipBase;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.chipTier {
+  @extend %chipBase;
+  background: rgba(255, 255, 255, 0.04);
+}

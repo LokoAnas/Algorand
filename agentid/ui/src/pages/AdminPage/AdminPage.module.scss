@@ -1,0 +1,299 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-8;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.refreshBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.section { display: flex; flex-direction: column; gap: $spacing-3; }
+
+.sectionTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-muted;
+  border-bottom: 1px solid $border;
+  padding-bottom: $spacing-2;
+}
+
+// ── Services ─────────────────────────────────────────────────────────────────
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $spacing-3;
+}
+
+.serviceCard {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-3 $spacing-4;
+}
+
+.serviceInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.serviceLabel {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.serviceDetail {
+  font-size: $text-xs;
+  color: $text-muted;
+  font-family: $font-mono;
+}
+
+.serviceStatus {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.status_ok    { color: #10b981; background: rgba(16, 185, 129, 0.1); }
+.status_warn  { color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+.status_error { color: #ef4444; background: rgba(239, 68, 68, 0.1);  }
+
+// ── Status dot ────────────────────────────────────────────────────────────────
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot_ok    { background: #10b981; box-shadow: 0 0 6px #10b981; }
+.dot_warn  { background: #f59e0b; }
+.dot_error { background: #ef4444; }
+
+// ── Tasks ─────────────────────────────────────────────────────────────────────
+.runningBanner {
+  font-size: $text-xs;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+}
+
+.taskGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-3;
+}
+
+.taskCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-3;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid transparent;
+  border-radius: $radius-md;
+  padding: $spacing-3 $spacing-4;
+}
+
+.taskInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.taskLabelRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.taskLabel {
+  font-size: $text-sm;
+  font-weight: 700;
+}
+
+.taskDesc {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.runBtn {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: var(--accent, #10b981);
+  border: 1px solid color-mix(in srgb, var(--accent, #10b981) 40%, transparent);
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s, background 0.2s;
+  &:hover:not(:disabled) { background: color-mix(in srgb, var(--accent, #10b981) 12%, transparent); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.runBtnActive {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+// ── Demo Reset Stepper ────────────────────────────────────────────────────────
+.resetCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.resetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-4;
+}
+
+.resetDesc {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.resetBtn {
+  font-size: $text-sm;
+  font-weight: 800;
+  color: #000;
+  background: $tier-elite;
+  padding: $spacing-3 $spacing-6;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+  letter-spacing: 0.04em;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.resetStepper {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.resetStep {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  font-size: $text-sm;
+  color: $text-muted;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-sm;
+  transition: background 0.2s;
+}
+
+.resetStepActive {
+  background: rgba(245, 158, 11, 0.06);
+  color: $tier-elite;
+  font-weight: 600;
+
+  .stepIcon::before { content: "⟳"; animation: spin 1s linear infinite; display: inline-block; }
+}
+
+.resetStepDone {
+  color: #10b981;
+  .stepIcon::before { content: "✓"; }
+}
+
+.resetStepFail {
+  color: #ef4444;
+  .stepIcon::before { content: "✗"; }
+}
+
+.stepIcon {
+  font-size: $text-md;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stepLabel { flex: 1; }
+
+.resetError {
+  font-size: $text-xs;
+  color: #ef4444;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(239,68,68,0.08);
+  border-radius: $radius-sm;
+  border: 1px solid rgba(239,68,68,0.2);
+}
+
+.resetDone {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: #10b981;
+  text-align: center;
+  padding: $spacing-2;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ── Terminal ──────────────────────────────────────────────────────────────────
+.terminalSection { flex: 1; }
+
+.terminalWrap {
+  height: 380px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border;
+}
+
+.empty {
+  font-size: $text-sm;
+  color: $text-muted;
+  padding: $spacing-4;
+}

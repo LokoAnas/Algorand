@@ -1,0 +1,14 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: $spacing-4;
+}
+
+.code { font-size: $text-5xl; font-weight: 800; color: $text-muted; }
+.msg  { font-size: $text-xl; color: $text-secondary; }
+.link { color: $tier-verified; font-weight: 600; font-size: $text-md; }

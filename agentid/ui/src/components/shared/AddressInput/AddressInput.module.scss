@@ -1,0 +1,48 @@
+@use "@/scss/variables" as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.input {
+  padding: $spacing-3 $spacing-4;
+  background: $bg-input;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: $text-sm;
+  width: 100%;
+  transition: border-color 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: $tier-verified;
+  }
+
+  &::placeholder { color: $text-muted; }
+}
+
+.invalid {
+  border-color: #ef4444 !important;
+}
+
+.btn {
+  padding: $spacing-3 $spacing-6;
+  background: $tier-verified;
+  color: white;
+  font-weight: 700;
+  font-size: $text-sm;
+  border-radius: $radius-md;
+  align-self: flex-start;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.85; }
+}
+
+.error {
+  font-size: $text-xs;
+  color: #ef4444;
+}

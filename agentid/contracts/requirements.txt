@@ -1,0 +1,6 @@
+algorand-python>=2.0.0
+algokit-utils>=3.0.0
+py-algorand-sdk>=2.9.0
+algorand-python-testing>=1.1.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0

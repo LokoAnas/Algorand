@@ -1,0 +1,161 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: $spacing-4; }
+.title  { font-size: $text-2xl; font-weight: 800; color: $text-primary; }
+.subtitle { font-size: $text-sm; color: $text-muted; margin-top: $spacing-1; }
+
+// ── Input card ────────────────────────────────────────────────────────────────
+.inputCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid $tier-verified;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.endpointRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex-wrap: wrap;
+}
+
+.method {
+  font-size: $text-xs; font-weight: 800; color: #10b981;
+  background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+  padding: 2px $spacing-2; border-radius: $radius-sm;
+}
+
+.endpoint {
+  font-family: $font-mono; font-size: $text-xs; color: $text-secondary;
+  word-break: break-all;
+}
+
+.quickBtns { display: flex; gap: $spacing-2; flex-wrap: wrap; }
+
+.quickBtn {
+  font-size: $text-xs; font-weight: 700; color: $tier-elite;
+  border: 1px solid rgba(245, 158, 11, 0.3); padding: $spacing-2 $spacing-3; border-radius: $radius-sm;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+.form {
+  display: flex; gap: $spacing-2;
+}
+
+.input {
+  flex: 1; padding: $spacing-3 $spacing-4;
+  background: $bg-input; border: 1px solid $border; border-radius: $radius-md;
+  color: $text-primary; font-family: $font-mono; font-size: $text-sm;
+  transition: border-color 0.2s;
+  &:focus { outline: none; border-color: $tier-verified; }
+  &::placeholder { color: $text-muted; }
+}
+
+.submitBtn {
+  font-size: $text-sm; font-weight: 700; color: #000; background: $tier-verified;
+  padding: $spacing-3 $spacing-6; border-radius: $radius-md; white-space: nowrap;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.85; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.curlBlock {
+  background: $bg-base;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: $spacing-3;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.curlLabel {
+  font-size: $text-xs; font-weight: 700; color: $text-muted; letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: $spacing-2;
+}
+
+.curlCode {
+  font-family: $font-mono; font-size: $text-xs; color: $text-secondary;
+  white-space: pre-wrap; word-break: break-all; margin: 0;
+}
+
+// ── Response ──────────────────────────────────────────────────────────────────
+.errorBanner {
+  padding: $spacing-3 $spacing-4; border-radius: $radius-md; font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5;
+}
+
+.responseWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+.responseMeta {
+  display: flex; align-items: center; gap: $spacing-3; flex-wrap: wrap;
+}
+
+.statusBadge {
+  font-size: $text-xs; font-weight: 800; padding: 3px 8px; border-radius: $radius-sm; letter-spacing: 0.06em;
+}
+.status200   { background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+.status402   { background: rgba(245,158,11,0.1); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+.statusOther { background: rgba(239,68,68,0.1);  color: #ef4444; border: 1px solid rgba(239,68,68,0.3);  }
+
+.latency {
+  font-size: $text-sm; font-family: $font-mono; color: $text-secondary;
+  display: flex; align-items: center; gap: $spacing-1;
+}
+
+.paymentNote {
+  font-size: $text-xs; color: #f59e0b;
+  display: flex; align-items: center; gap: $spacing-1; flex-wrap: wrap;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-4;
+  align-items: start;
+}
+
+.colTitle {
+  font-size: $text-xs; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: $text-muted;
+  margin-bottom: $spacing-2; display: flex; align-items: center; gap: $spacing-2;
+}
+
+.jsonBlock {
+  background: $bg-base; border: 1px solid $border; border-radius: $radius-sm;
+  padding: $spacing-4; font-family: $font-mono; font-size: $text-xs; color: #a5f3fc;
+  overflow-x: auto; max-height: 500px; overflow-y: auto; white-space: pre; margin: 0;
+  scrollbar-width: thin;
+}
+
+.headersBlock {
+  background: $bg-base; border: 1px solid $border; border-radius: $radius-sm;
+  padding: $spacing-3; display: flex; flex-direction: column; gap: 4px;
+}
+
+.headerRow {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: $spacing-1 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  &:last-child { border-bottom: none; }
+}
+
+.headerKey { font-family: $font-mono; font-size: $text-xs; color: $tier-elite; }
+.headerVal { font-family: $font-mono; font-size: $text-xs; color: $text-secondary; word-break: break-all; }

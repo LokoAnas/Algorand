@@ -1,0 +1,378 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-4;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  flex-shrink: 0;
+}
+
+.liveBtn {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-md;
+  transition: all 0.2s;
+  &:hover { border-color: #10b981; color: #10b981; }
+}
+
+.liveBtnActive {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $text-muted;
+  flex-shrink: 0;
+}
+
+.liveDotOn {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.refreshBtn {
+  font-size: $text-md;
+  font-weight: 600;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { color: $text-primary; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.exportBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: $spacing-2 $spacing-3;
+  border-radius: $radius-md;
+  transition: all 0.2s;
+  &:hover:not(:disabled) { color: $text-primary; border-color: rgba(255,255,255,0.2); }
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+// ── Search bar ────────────────────────────────────────────────────────────────
+.searchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+  background: $bg-input;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $spacing-2 $spacing-3;
+  cursor: text;
+  transition: border-color 0.2s;
+  min-height: 44px;
+  &:focus-within { border-color: $tier-verified; }
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 280px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: $text-primary;
+  font-size: $text-sm;
+  font-family: $font-mono;
+  &::placeholder { color: $text-muted; font-family: $font-sans; }
+}
+
+.clearBtn {
+  font-size: $text-xs;
+  color: $text-muted;
+  padding: 2px $spacing-2;
+  border-radius: $radius-sm;
+  transition: all 0.15s;
+  &:hover { color: $text-primary; background: rgba(255,255,255,0.06); }
+}
+
+// ── Chips ─────────────────────────────────────────────────────────────────────
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: $text-xs;
+  font-weight: 600;
+  font-family: $font-mono;
+  padding: 3px $spacing-2;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+}
+
+.chipX {
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.6;
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: opacity 0.15s;
+  &:hover { opacity: 1; }
+}
+
+// ── Autocomplete dropdown ────────────────────────────────────────────────────
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  z-index: 200;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: $spacing-2 $spacing-4;
+  font-size: $text-sm;
+  font-family: $font-mono;
+  color: $text-secondary;
+  transition: background 0.15s;
+  &:hover { background: rgba(255,255,255,0.05); color: $text-primary; }
+}
+
+// ── Quick filter row ──────────────────────────────────────────────────────────
+.quickRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex-wrap: wrap;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background: $border;
+  flex-shrink: 0;
+}
+
+.levelBtns {
+  display: flex;
+  gap: $spacing-1;
+}
+
+.levelBtn {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: 3px $spacing-3;
+  border-radius: $radius-sm;
+  transition: all 0.15s;
+  &:hover { color: $text-primary; border-color: rgba(255,255,255,0.2); }
+}
+
+.presetLabel {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  font-size: $text-xs;
+  color: $text-muted;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.presetBtns {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+}
+
+.presetBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: 3px $spacing-2;
+  border-radius: $radius-sm;
+  transition: all 0.15s;
+  &:hover { color: $text-primary; border-color: rgba(255,255,255,0.2); }
+}
+
+.presetActive {
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(20, 184, 166, 0.4);
+  color: $tier-verified;
+}
+
+.sourceBtns {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  flex-wrap: wrap;
+}
+
+.sourceBtn {
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: 3px $spacing-2;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  transition: all 0.15s;
+  &:hover { color: $text-primary; }
+}
+
+.sourceBtnActive {
+  background: rgba(139,92,246,0.12);
+  border-color: rgba(139,92,246,0.4);
+  color: #c4b5fd;
+}
+
+// ── Count row ─────────────────────────────────────────────────────────────────
+.countRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.count {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  font-size: $text-xs;
+  color: #10b981;
+}
+
+.liveDotSm {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+// ── Log list ──────────────────────────────────────────────────────────────────
+.logList {
+  display: flex;
+  flex-direction: column;
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  overflow-y: auto;
+  max-height: calc(100vh - 340px);
+  min-height: 300px;
+  font-family: $font-mono;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: 120px 72px 100px 1fr;
+  gap: $spacing-3;
+  align-items: baseline;
+  padding: 5px $spacing-4;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background 0.1s;
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba(255,255,255,0.03); }
+}
+
+.logTs {
+  font-size: $text-xs;
+  color: $text-muted;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.logLevel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.logSource {
+  font-size: $text-xs;
+  color: #c4b5fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logMsg {
+  font-size: $text-xs;
+  color: $text-secondary;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.highlight {
+  background: rgba(245, 158, 11, 0.3);
+  color: #fcd34d;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.empty {
+  padding: $spacing-12;
+  text-align: center;
+  color: $text-muted;
+  font-size: $text-sm;
+  font-family: $font-sans;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}

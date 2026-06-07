@@ -1,0 +1,89 @@
+@use "@/scss/variables" as *;
+@use "@/scss/mixins" as *;
+
+.root {
+  @include card;
+}
+
+.title {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $tier-elite;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: $spacing-2;
+}
+
+.desc {
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-bottom: $spacing-4;
+  line-height: 1.5;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-2 $spacing-3;
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: $radius-sm;
+}
+
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.genesisDot {
+  width: 8px;
+  height: 8px;
+  background: $tier-elite;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-glow 2s infinite;
+}
+
+.rowLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $tier-elite;
+  display: block;
+}
+
+.rowAddr {
+  font-size: $text-xs;
+  color: $text-muted;
+  font-family: monospace;
+  display: block;
+}
+
+.rowRight {
+  text-align: right;
+}
+
+.genesisScore {
+  font-size: $text-xs;
+  font-weight: 700;
+  color: $tier-elite;
+  display: block;
+}
+
+.expiry {
+  font-size: $text-xs;
+  color: $text-muted;
+  display: block;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

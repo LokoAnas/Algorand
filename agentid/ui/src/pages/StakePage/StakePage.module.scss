@@ -1,0 +1,215 @@
+@use "@/scss/variables" as *;
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $spacing-6 $spacing-4 $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-4;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.subtitle {
+  font-size: $text-sm;
+  color: $text-muted;
+  margin-top: $spacing-1;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  flex-shrink: 0;
+}
+
+.lastRun {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+.refreshBtn {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $tier-verified;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  padding: $spacing-2 $spacing-4;
+  border-radius: $radius-md;
+  transition: opacity 0.2s;
+  &:hover:not(:disabled) { opacity: 0.75; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.errorBanner {
+  padding: $spacing-3 $spacing-4;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+// ── Status banner ─────────────────────────────────────────────────────────────
+.statusBanner {
+  display: flex;
+  align-items: center;
+  gap: $spacing-3;
+  padding: $spacing-4;
+  border-radius: $radius-md;
+  border: 1px solid;
+}
+
+.statusActive {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.statusInactive {
+  background: rgba(107, 114, 128, 0.06);
+  border-color: rgba(107, 114, 128, 0.2);
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotActive {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.dotInactive {
+  background: $text-muted;
+}
+
+.statusLabel {
+  display: block;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.statusAddr {
+  display: block;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.addrLink {
+  margin-left: $spacing-2;
+  color: $tier-verified;
+  &:hover { opacity: 0.75; }
+}
+
+// ── Stat cards ────────────────────────────────────────────────────────────────
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: $spacing-4;
+}
+
+.statCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-top: 2px solid transparent;
+  border-radius: $radius-md;
+  padding: $spacing-4;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+}
+
+.statLabel {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.statValue {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-2;
+}
+
+.statNum {
+  font-size: $text-3xl;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.statUnit {
+  font-size: $text-sm;
+  color: $text-muted;
+  font-weight: 600;
+}
+
+.statNote {
+  font-size: $text-xs;
+  color: $text-muted;
+}
+
+// ── Narrative ─────────────────────────────────────────────────────────────────
+.narrative {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-left: 3px solid $tier-elite;
+  border-radius: $radius-md;
+  padding: $spacing-4 $spacing-6;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+}
+
+.narrativeTitle {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $tier-elite;
+}
+
+.narrativeText {
+  font-size: $text-sm;
+  color: $text-secondary;
+  line-height: 1.7;
+  strong { color: $text-primary; font-weight: 700; }
+}
+
+.emptyState {
+  text-align: center;
+  padding: $spacing-12;
+  color: $text-muted;
+  font-size: $text-sm;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}

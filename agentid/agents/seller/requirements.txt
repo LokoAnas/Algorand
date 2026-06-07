@@ -1,0 +1,8 @@
+x402-avm[fastapi,avm]>=2.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+py-algorand-sdk>=2.9.0
+algokit-utils>=3.0.0
+python-dotenv>=1.0.0
+httpx>=0.28.0
+pydantic>=2.9.0
