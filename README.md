@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/basma-logo.png" alt="Algorand Builders Berlin" width="340" />
+</p>
+
 # AgentID — The Trust Standard for the Agentic Economy
 
 > On-chain behavioral reputation for AI agents on Algorand.  

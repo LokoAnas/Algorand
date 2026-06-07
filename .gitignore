@@ -17,6 +17,7 @@
 social/
 logo/
 *.png
+!assets/*.png
 *.jpg
 *.jpeg
 *.gif
