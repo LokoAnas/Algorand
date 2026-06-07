@@ -1,0 +1,82 @@
+# ── Secrets & environment ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+# Keep .env.example — it's the template, safe to commit
+# .env.example
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Images & media ────────────────────────────────────────────────────────────
+social/
+logo/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.svg
+
+# ── Presentations & docs ──────────────────────────────────────────────────────
+*.pptx
+*.ppt
+*.pdf
+*.docx
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+*.coverage
+.coverage
+htmlcov/
+
+# ── Node / JS ─────────────────────────────────────────────────────────────────
+node_modules/
+dist/
+.next/
+.nuxt/
+.cache/
+*.tsbuildinfo
+
+# ── Algorand / contract artifacts ────────────────────────────────────────────
+*.arc32.json
+*.tok
+approval.teal
+clear.teal
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+
+# ── Editor & IDE ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ── Build scripts output ──────────────────────────────────────────────────────
+build_pitch.py
+build_social.py
