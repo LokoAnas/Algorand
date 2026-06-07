@@ -16,6 +16,7 @@ const KIND_CLASS = {
   log:      styles.log,
   euro:     styles.euro,
   slash:    styles.slash,
+  x402:     styles.x402,
 };
 
 function getTimestamp() {

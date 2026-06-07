@@ -72,7 +72,7 @@ def get_agent_score(address: str) -> ScoreResult:
 
 
 def _fetch_score_from_chain(address: str) -> ScoreResult:
-    """Call refresh_score() on the AgentID contract and decode the result."""
+    """Read on-chain score by dry-running refresh_score() against live box state."""
     s = get_settings()
     if s.contract_app_id == 0:
         logger.warning("CONTRACT_APP_ID not set — returning default score 0")
@@ -81,26 +81,22 @@ def _fetch_score_from_chain(address: str) -> ScoreResult:
     algod = get_algod()
 
     try:
-        from algosdk import account as algo_account
-        from algosdk.atomic_transaction_composer import (
-            AtomicTransactionComposer,
-            AccountTransactionSigner,
-            TransactionWithSigner,
-        )
-        from algosdk import mnemonic, transaction as atxn
+        from algosdk.atomic_transaction_composer import AtomicTransactionComposer
+        from algosdk.abi import Method as ABIMethod
+        from algosdk.v2client.models.simulate_request import SimulateRequest
         from algorand.signer import get_signer
 
         sender_address, signer = get_signer()
         sp = algod.suggested_params()
         sp.flat_fee = True
-        sp.fee = 2000  # budget for the refresh + any inner txns
+        sp.fee = 1_000
 
         atc = AtomicTransactionComposer()
-
-        # Encode method call: refresh_score(address)
-        from algosdk.abi import Method as ABIMethod
-        method = ABIMethod.from_signature("refresh_score(address)(uint64,uint8,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint64,bool,uint64,uint64,bool,bool,uint64)")
-
+        method = ABIMethod.from_signature(
+            "refresh_score(address)(uint64,uint8,uint64,uint64,uint64,uint64,"
+            "uint64,uint64,uint64,uint64,uint64,uint64,bool,uint64,bool,uint64,"
+            "uint64,bool,bool,uint64)"
+        )
         atc.add_method_call(
             app_id=s.contract_app_id,
             method=method,
@@ -111,22 +107,26 @@ def _fetch_score_from_chain(address: str) -> ScoreResult:
             boxes=[(s.contract_app_id, _address_to_box_key(address))],
         )
 
-        result = atc.execute(algod, 4)
-        raw_tuple = result.abi_results[0].return_value
-
-        score_result = ScoreResult.from_contract_tuple(address, raw_tuple)
-
-        # Inject live xALGO yield rate into stake info
-        if score_result.stake.xalgo_balance > 0 or score_result.stake.algo_amount > 0:
-            from folks_finance.xalgo_client import get_xalgo_yield_rate
-            score_result.stake.yield_rate_pct = get_xalgo_yield_rate()
-
-        logger.info(
-            "Fetched score for %s: %d (%s tier) xALGO yield=%.2f%%",
-            address, score_result.score, score_result.tier_name,
-            score_result.stake.yield_rate_pct,
+        # Dry-run against live chain state — no fee charged, not broadcast
+        sim_request = SimulateRequest(
+            txn_groups=[],
+            allow_more_logs=True,
+            extra_opcode_budget=320_000,
+            allow_empty_signatures=True,
         )
-        return score_result
+        sim_response = atc.simulate(algod, sim_request)
+
+        if sim_response.abi_results:
+            raw_tuple = sim_response.abi_results[0].return_value
+            score_result = ScoreResult.from_contract_tuple(address, raw_tuple)
+            logger.info(
+                "Score for %s: %d (%s) — read from chain",
+                address, score_result.score, score_result.tier_name,
+            )
+            return score_result
+
+        logger.warning("Chain read returned no ABI results for %s", address)
+        return _default_score(address)
 
     except Exception as exc:
         logger.error("Failed to fetch score for %s: %s", address, exc)
@@ -134,9 +134,9 @@ def _fetch_score_from_chain(address: str) -> ScoreResult:
 
 
 def _address_to_box_key(address: str) -> bytes:
-    """Convert an Algorand address to its 32-byte public key for box lookup."""
+    """Convert an Algorand address to its box key including the 'ag_' prefix."""
     from algosdk import encoding
-    return encoding.decode_address(address)
+    return b"ag_" + encoding.decode_address(address)
 
 
 def _default_score(address: str) -> ScoreResult:

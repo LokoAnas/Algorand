@@ -47,7 +47,7 @@ def pi(msg):
     print(f"  {msg}")
 
 
-GENESIS_ABI = ABIMethod({
+GENESIS_ABI = ABIMethod.undictify({
     "name": "genesis_initialize",
     "args": [
         {"type": "address", "name": "member1"},
@@ -98,7 +98,7 @@ def main():
 
     atc = AtomicTransactionComposer()
     import algosdk.encoding as enc
-    boxes = [(CONTRACT_APP_ID, enc.decode_address(m)) for m in members]
+    boxes = [(CONTRACT_APP_ID, b"ag_" + enc.decode_address(m)) for m in members]
 
     atc.add_method_call(
         app_id=CONTRACT_APP_ID,

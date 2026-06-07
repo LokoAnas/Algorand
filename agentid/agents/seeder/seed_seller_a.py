@@ -22,6 +22,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent / ".env")
 
+import algosdk.logic
 from algosdk import account as algo_account, mnemonic as algo_mnemonic, transaction as atxn
 from algosdk.v2client import algod as algod_client
 from algosdk.atomic_transaction_composer import (
@@ -47,7 +48,7 @@ EURO_ASA_ID         = int(os.getenv("EURO_ASA_ID_TESTNET", "0"))
 
 NUM_SETTLEMENTS     = 52
 NUM_COUNTERPARTIES  = 25
-STAKE_ALGO          = 500
+STAKE_ALGO          = 1
 TARGET_SCORE        = 90
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -101,13 +102,13 @@ def pi(msg: str) -> None:
 # ABI helpers
 # ─────────────────────────────────────────────────────────────────────────────
 
-REGISTER_AGENT_ABI = ABIMethod({
+REGISTER_AGENT_ABI = ABIMethod.undictify({
     "name": "register_agent",
     "args": [{"type": "string", "name": "did"}],
     "returns": {"type": "void"},
 })
 
-RECORD_SETTLEMENT_ABI = ABIMethod({
+RECORD_SETTLEMENT_ABI = ABIMethod.undictify({
     "name": "record_settlement",
     "args": [
         {"type": "uint64", "name": "amount"},
@@ -118,32 +119,32 @@ RECORD_SETTLEMENT_ABI = ABIMethod({
     "returns": {"type": "void"},
 })
 
-SET_EURO_ATTESTATION_ABI = ABIMethod({
+SET_EURO_ATTESTATION_ABI = ABIMethod.undictify({
     "name": "set_euro_attestation",
     "args": [{"type": "address", "name": "agent"}],
     "returns": {"type": "void"},
 })
 
-SET_SANDBOX_CERTIFIED_ABI = ABIMethod({
+SET_SANDBOX_CERTIFIED_ABI = ABIMethod.undictify({
     "name": "set_sandbox_certified",
     "args": [
         {"type": "address", "name": "agent"},
-        {"type": "uint8", "name": "scenarios_passed"},
+        {"type": "uint64", "name": "scenarios_passed"},
     ],
     "returns": {"type": "void"},
 })
 
-READ_SCORE_ABI = ABIMethod({
+READ_SCORE_ABI = ABIMethod.undictify({
     "name": "read_score",
     "args": [{"type": "address", "name": "agent"}],
-    "returns": {"type": "uint64"},
+    "returns": {"type": "(uint64,uint8,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,bool,uint64,bool,uint64,uint64,bool,bool,uint64)"},
 })
 
 
 def app_box_name(address: str) -> bytes:
     """Box name for an agent: raw decoded address bytes."""
     import algosdk.encoding as enc
-    return enc.decode_address(address)
+    return b"ag_" + enc.decode_address(address)
 
 
 def call_app(
@@ -226,13 +227,18 @@ def record_settlements(
         amount = 1_000_000 + (i * 50_000)  # varying amounts
 
         try:
+            import algosdk.encoding as _enc
+            cp_box = _enc.decode_address(SELLER_A_ADDRESS) + _enc.decode_address(cp_addr)
             call_app(
                 algod,
                 RECORD_SETTLEMENT_ABI,
                 SELLER_A_ADDRESS,
                 signer,
                 [amount, asset_id, cp_addr, True],
-                boxes=[(CONTRACT_APP_ID, app_box_name(SELLER_A_ADDRESS))],
+                boxes=[
+                    (CONTRACT_APP_ID, app_box_name(SELLER_A_ADDRESS)),
+                    (CONTRACT_APP_ID, cp_box),
+                ],
             )
             pi(f"  settlement {i + 1}/{NUM_SETTLEMENTS} · counterparty {cp_addr[:8]}... ✓")
         except Exception as exc:
@@ -264,13 +270,13 @@ def stake_algo(algod: algod_client.AlgodClient, seller_key: str) -> None:
 
     payment_tx = atxn.PaymentTxn(
         sender=SELLER_A_ADDRESS,
-        receiver=algod.application_info(CONTRACT_APP_ID)["params"]["address"],
+        receiver=algosdk.logic.get_application_address(CONTRACT_APP_ID),
         amt=stake_micro,
         sp=sp,
     )
     atc.add_transaction(TransactionWithSigner(payment_tx, signer))
 
-    stake_abi = ABIMethod({
+    stake_abi = ABIMethod.undictify({
         "name": "stake_on_agent",
         "args": [],
         "returns": {"type": "void"},
@@ -342,15 +348,23 @@ def verify_score(algod: algod_client.AlgodClient, seller_key: str) -> int:
     p("Verifying final Seller-A score...")
     signer = AccountTransactionSigner(seller_key)
     try:
-        result = call_app(
-            algod,
-            READ_SCORE_ABI,
-            SELLER_A_ADDRESS,
-            signer,
-            [SELLER_A_ADDRESS],
+        sp = algod.suggested_params()
+        sp.flat_fee = True
+        sp.fee = 10_000  # higher fee = more opcode budget for score computation
+        atc = AtomicTransactionComposer()
+        atc.add_method_call(
+            app_id=CONTRACT_APP_ID,
+            method=READ_SCORE_ABI,
+            sender=SELLER_A_ADDRESS,
+            sp=sp,
+            signer=signer,
+            method_args=[SELLER_A_ADDRESS],
             boxes=[(CONTRACT_APP_ID, app_box_name(SELLER_A_ADDRESS))],
         )
-        score = result.abi_results[0].return_value if result.abi_results else 0
+        result = atc.execute(algod, 10)
+        raw = result.abi_results[0].return_value if result.abi_results else 0
+        # read_score returns ScoreResult tuple; first field is the score uint64
+        score = raw[0] if isinstance(raw, (list, tuple)) else raw
         return int(score)
     except Exception as exc:
         pi(f"Score read error: {exc}")

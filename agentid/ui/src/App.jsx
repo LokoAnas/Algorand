@@ -18,6 +18,7 @@ import BazaarPage         from "./pages/BazaarPage/BazaarPage";
 import GenesisPage        from "./pages/GenesisPage/GenesisPage";
 import LogsPage           from "./pages/LogsPage/LogsPage";
 import PreflightPage      from "./pages/PreflightPage/PreflightPage";
+import X402HistoryPage    from "./pages/X402HistoryPage/X402HistoryPage";
 import NotFoundPage       from "./pages/NotFoundPage/NotFoundPage";
 import styles from "./App.module.scss";
 
@@ -40,6 +41,7 @@ const NAV_LINKS = [
   { to: "/genesis",  label: "Genesis"   },
   { to: "/logs",      label: "Logs"      },
   { to: "/preflight", label: "Preflight" },
+  { to: "/x402",      label: "x402"      },
 ];
 
 function AppContent() {
@@ -89,6 +91,7 @@ function AppContent() {
           <Route path="/genesis"   element={<GenesisPage />} />
           <Route path="/logs"       element={<LogsPage />} />
           <Route path="/preflight"  element={<PreflightPage />} />
+          <Route path="/x402"       element={<X402HistoryPage />} />
           <Route path="*"           element={<NotFoundPage />} />
         </Routes>
       </main>

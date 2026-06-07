@@ -1,0 +1,158 @@
+@use "@/scss/variables" as *;
+
+$x402-color: #a78bfa;  // violet-400
+
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: $font-mono;
+  overflow: hidden;
+  background: $bg-card;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px $spacing-3 $spacing-2;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+  gap: $spacing-2;
+}
+
+.title {
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $x402-color;
+}
+
+// ── Trigger button ─────────────────────────────────────────────────────────────
+.triggerBtn {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 700;
+  padding: 4px $spacing-3;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.1);
+  color: $x402-color;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: rgba(167, 139, 250, 0.2);
+    border-color: $x402-color;
+  }
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  &.pending {
+    color: $tier-elite;
+    border-color: rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.08);
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  &.ok {
+    color: $signal-1;
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  &.error {
+    color: $score-low;
+    border-color: rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.08);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+// ── Protocol strip ─────────────────────────────────────────────────────────────
+.protocol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-1;
+  padding: $spacing-2 $spacing-3;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.step {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(167, 139, 250, 0.65);
+  padding: 2px 5px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 3px;
+}
+
+.stepCode {
+  color: $tier-elite;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.stepOk {
+  color: $signal-1;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.arrow {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+// ── Log output ─────────────────────────────────────────────────────────────────
+.output {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-2 $spacing-3 $spacing-3;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+
+  &::-webkit-scrollbar       { width: 4px; }
+  &::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 2px; }
+}
+
+.empty {
+  font-size: 11px;
+  color: $text-muted;
+  padding: $spacing-4 0;
+  text-align: center;
+  line-height: 1.6;
+
+  strong { color: $x402-color; }
+}
+
+.line {
+  display: flex;
+  gap: $spacing-2;
+  line-height: 1.7;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #a78bfa;
+}
+
+.lineTs {
+  color: $text-muted;
+  flex-shrink: 0;
+  font-size: 9px;
+  padding-top: 2px;
+  opacity: 0.45;
+  min-width: 56px;
+}
+
+.lineText { flex: 1; }

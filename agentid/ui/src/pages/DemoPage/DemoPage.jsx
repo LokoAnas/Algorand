@@ -5,6 +5,7 @@ import TerminalPanel from "../../components/TerminalPanel/TerminalPanel";
 import AgentComparison from "../../components/Dashboard/AgentComparison";
 import LoraPanel from "../../components/LoraPanel/LoraPanel";
 import ScoreDetail from "../../components/ScoreDetail/ScoreDetail";
+import X402Panel from "../../components/X402Panel/X402Panel";
 import NetworkBadge from "../../components/shared/NetworkBadge/NetworkBadge";
 import styles from "./DemoPage.module.scss";
 
@@ -133,12 +134,23 @@ export default function DemoPage() {
           <LoraPanel />
         </div>
 
-        {/* Panel D — Seller-A Reputation Detail */}
-        <div className={`${styles.panel} ${styles.panelD}`}>
-          <span className={styles.panelLabel}>D — Seller-A Reputation Detail</span>
-          <div className={styles.scrollable}>
-            <ScoreDetail />
+        {/* Panel D + E — bottom-right split */}
+        <div className={styles.panelDE}>
+
+          {/* Panel D — Seller-A Reputation Detail */}
+          <div className={`${styles.panel} ${styles.panelD}`}>
+            <span className={styles.panelLabel}>D — Reputation Detail</span>
+            <div className={styles.scrollable}>
+              <ScoreDetail />
+            </div>
           </div>
+
+          {/* Panel E — x402 Payment Flow */}
+          <div className={`${styles.panel} ${styles.panelE}`}>
+            <span className={styles.panelLabel}>E — x402 Flow</span>
+            <X402Panel />
+          </div>
+
         </div>
 
       </div>

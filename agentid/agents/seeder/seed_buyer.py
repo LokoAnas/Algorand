@@ -49,7 +49,7 @@ def get_key(private_key_env, mnemonic_env):
 
 def app_box(address):
     import algosdk.encoding as enc
-    return enc.decode_address(address)
+    return b"ag_" + enc.decode_address(address)
 
 
 def p(msg):
@@ -60,9 +60,9 @@ def pi(msg):
     print(f"  {msg}")
 
 
-REGISTER_ABI = ABIMethod({"name": "register_agent", "args": [{"type": "string", "name": "did"}], "returns": {"type": "void"}})
-RECORD_ABI   = ABIMethod({"name": "record_settlement", "args": [{"type": "uint64", "name": "amount"}, {"type": "uint64", "name": "asset_id"}, {"type": "address", "name": "counterparty"}, {"type": "bool", "name": "settled"}], "returns": {"type": "void"}})
-SANDBOX_ABI  = ABIMethod({"name": "set_sandbox_certified", "args": [{"type": "address", "name": "agent"}, {"type": "uint8", "name": "scenarios_passed"}], "returns": {"type": "void"}})
+REGISTER_ABI = ABIMethod.undictify({"name": "register_agent", "args": [{"type": "string", "name": "did"}], "returns": {"type": "void"}})
+RECORD_ABI   = ABIMethod.undictify({"name": "record_settlement", "args": [{"type": "uint64", "name": "amount"}, {"type": "uint64", "name": "asset_id"}, {"type": "address", "name": "counterparty"}, {"type": "bool", "name": "settled"}], "returns": {"type": "void"}})
+SANDBOX_ABI  = ABIMethod.undictify({"name": "set_sandbox_certified", "args": [{"type": "address", "name": "agent"}, {"type": "uint64", "name": "scenarios_passed"}], "returns": {"type": "void"}})
 
 
 def call_abi(algod, method, sender, signer, args, boxes=None):
@@ -108,14 +108,19 @@ def main():
 
     # 22 clean settlements with 15 different counterparties
     p("Recording 22 clean settlements...")
+    import algosdk.encoding as _enc
     counterparties = [algo_account.generate_account()[1] for _ in range(15)]
     for i in range(22):
         cp = counterparties[i % 15]
         try:
+            cp_box = _enc.decode_address(BUYER_ADDRESS) + _enc.decode_address(cp)
             call_abi(
                 algod, RECORD_ABI, BUYER_ADDRESS, signer,
                 [750_000 + i * 10_000, USDC_ASA_ID, cp, True],
-                boxes=[(CONTRACT_APP_ID, app_box(BUYER_ADDRESS))]
+                boxes=[
+                    (CONTRACT_APP_ID, app_box(BUYER_ADDRESS)),
+                    (CONTRACT_APP_ID, cp_box),
+                ]
             )
             pi(f"  settlement {i + 1}/22 ✓")
         except Exception as exc:

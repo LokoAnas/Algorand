@@ -20,7 +20,7 @@ router = APIRouter()
 
 _clients: list[asyncio.Queue] = []
 
-_VALID_KINDS = frozenset({"log", "ok", "error", "warn", "attacker", "rule", "score", "info"})
+_VALID_KINDS = frozenset({"log", "ok", "error", "warn", "attacker", "rule", "score", "info", "euro", "slash", "x402"})
 
 
 class EmitRequest(BaseModel):
@@ -73,3 +73,14 @@ async def emit_terminal_line(body: EmitRequest):
         except asyncio.QueueFull:
             pass
     return {"ok": True, "clients": len(_clients)}
+
+
+def emit_to_clients(line: str, kind: str = "log") -> None:
+    """Push a line directly to all connected SSE clients (for use by other modules)."""
+    kind = kind if kind in _VALID_KINDS else "log"
+    item = {"line": line, "kind": kind}
+    for q in list(_clients):
+        try:
+            q.put_nowait(item)
+        except asyncio.QueueFull:
+            pass

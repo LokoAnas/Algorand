@@ -53,6 +53,13 @@ class Settings(BaseSettings):
     # Seller endpoint (for demo)
     seller_endpoint: str = Field(default="http://localhost:8001", alias="SELLER_ENDPOINT")
 
+    # Project stake override: shown when stake_on_agent hasn't been called on testnet
+    # (the xALGO inner-tx uses a raw method name; the deployed contract can't be updated)
+    project_stake_algo: float = Field(default=0.0, alias="PROJECT_STAKE_ALGO")
+
+    # Buyer credentials (for x402 trigger from UI)
+    buyer_private_key: str = Field(default="", alias="BUYER_PRIVATE_KEY")
+
     # Scoring thresholds
     default_score_floor: int = Field(default=60, alias="DEFAULT_SCORE_FLOOR")
     staleness_window_blocks: int = Field(default=100, alias="STALENESS_WINDOW_BLOCKS")

@@ -24,10 +24,10 @@ export async function getCurrentBlock() {
  * Falls back to direct box storage read if middleware unavailable.
  */
 export async function readAgentScore(address) {
-  // ── Try middleware first (fast, decoded, includes all signals) ─────────────
+  // ── Try admin endpoint first (no payment required, full score data) ────────
   try {
     const resp = await fetch(
-      `${MIDDLEWARE_URL}/api/trust/query?agent=${encodeURIComponent(address)}`,
+      `${MIDDLEWARE_URL}/api/admin/contract/agent/${encodeURIComponent(address)}`,
       { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(8000) }
     );
     if (resp.ok) {
@@ -37,11 +37,6 @@ export async function readAgentScore(address) {
         signals:      _normalizeSignals(data.signals),
         attestations: _normalizeAttestation(data.attestations),
       };
-    }
-    if (resp.status === 402) {
-      // Score available in headers even on 402
-      const headers = Object.fromEntries(resp.headers.entries());
-      return _scoreFromHeaders(address, headers);
     }
   } catch {
     // fall through to direct box read
@@ -62,24 +57,24 @@ export async function readAgentScore(address) {
   }
 }
 
-// Normalize signal keys from middleware (signal_1_finality → finality_rate, etc.)
+// Normalize signal keys from any source (middleware trust/query, admin endpoint, headers)
 function _normalizeSignals(raw = {}) {
   return {
-    finality_rate:          raw.signal_1_finality        ?? raw.finality_rate          ?? 0,
-    counterparty_diversity: raw.signal_2_diversity       ?? raw.counterparty_diversity ?? 0,
-    time_weighted:          raw.signal_3_decay           ?? raw.time_weighted          ?? 0,
-    endorsement:            raw.signal_4_endorsement     ?? raw.endorsement            ?? 0,
-    dispute_ratio:          raw.signal_5_dispute         ?? raw.dispute_ratio          ?? 0,
+    finality_rate:          raw.signal_1_finality    ?? raw.finality_rate          ?? raw.finality   ?? 0,
+    counterparty_diversity: raw.signal_2_diversity   ?? raw.counterparty_diversity ?? raw.diversity  ?? 0,
+    time_weighted:          raw.signal_3_decay       ?? raw.time_weighted          ?? raw.decay      ?? 0,
+    endorsement:            raw.signal_4_endorsement ?? raw.endorsement                              ?? 0,
+    dispute_ratio:          raw.signal_5_dispute     ?? raw.dispute_ratio          ?? raw.dispute    ?? 0,
   };
 }
 
-// Normalize attestation keys (sandbox_scenarios_passed → scenarios_passed)
+// Normalize attestation keys from any source
 function _normalizeAttestation(raw = {}) {
   return {
-    euro_attested:        raw.euro_attested        ?? false,
-    sandbox_certified:    raw.sandbox_certified     ?? false,
-    scenarios_passed:     raw.scenarios_passed      ?? raw.sandbox_scenarios_passed ?? 0,
-    genesis:              raw.genesis               ?? false,
+    euro_attested:        raw.euro_attested                                        ?? false,
+    sandbox_certified:    raw.sandbox_certified                                    ?? false,
+    scenarios_passed:     raw.scenarios_passed ?? raw.sandbox_scenarios_passed     ?? 0,
+    genesis:              raw.genesis          ?? (raw.genesis_score > 0)          ?? false,
     genesis_expiry_block: raw.genesis_expiry_block,
   };
 }

@@ -94,14 +94,15 @@ class AgentIDContract(ARC4Contract):
         )
 
         # Endorsement records: key = 64-byte (endorser_addr + endorsee_addr raw bytes)
+        # key_prefix=b"" because 3-byte prefix + 64-byte key = 67 > AVM 64-byte limit
         self.endorsements: BoxMap[Bytes, EndorsementRecord] = BoxMap(
-            Bytes, EndorsementRecord, key_prefix=b"en_"
+            Bytes, EndorsementRecord, key_prefix=b""
         )
 
         # Unique counterparty sentinel: key = 64-byte (agent_addr + counterparty_addr)
-        # value = 1 if seen before (using UInt64 as cheap bool)
+        # key_prefix=b"" because 3-byte prefix + 64-byte key = 67 > AVM 64-byte limit
         self.counterparties: BoxMap[Bytes, UInt64] = BoxMap(
-            Bytes, UInt64, key_prefix=b"cp_"
+            Bytes, UInt64, key_prefix=b""
         )
 
     # =========================================================================

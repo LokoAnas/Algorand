@@ -145,13 +145,34 @@
   }
 }
 
-// ── Panel D — Agent Detail (bottom-right) · teal ─────────────────────────────
+// ── Panel D + E wrapper — bottom-right cell, split horizontally ───────────────
+.panelDE {
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  min-height: 0;
+}
+
+// ── Panel D — Reputation Detail · teal · 58% ─────────────────────────────────
 .panelD {
+  flex: 58;
   border-top: 2px solid $tier-verified;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
 
   .panelLabel {
     background: rgba(20, 184, 166, 0.12);
     color: $tier-verified;
+  }
+}
+
+// ── Panel E — x402 Flow · violet · 42% ───────────────────────────────────────
+.panelE {
+  flex: 42;
+  border-top: 2px solid #8b5cf6;
+
+  .panelLabel {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
   }
 }
 

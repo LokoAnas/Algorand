@@ -34,6 +34,10 @@ from algosdk.v2client import algod as algod_client
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
+from x402.http import HTTPFacilitatorClient, FacilitatorConfig, PaymentOption
+from x402.http.types import RouteConfig
+from x402.mechanisms.avm import ALGORAND_TESTNET_CAIP2
+from x402.mechanisms.avm.exact import ExactAvmServerScheme
 
 # Load .env from repo root and local .env
 _HERE = Path(__file__).parent
@@ -93,7 +97,7 @@ def _get_signer() -> tuple[str, AccountTransactionSigner]:
 
 
 def _address_to_box_key(address: str) -> bytes:
-    return encoding.decode_address(address)
+    return b"ag_" + encoding.decode_address(address)
 
 
 def _submit_record_settlement(
@@ -134,6 +138,9 @@ def _submit_record_settlement(
     atc.add_transaction(TransactionWithSigner(anchor_tx, signer))
 
     # App call: record_settlement
+    sender_decoded = encoding.decode_address(sender)
+    counterparty_decoded = encoding.decode_address(counterparty)
+
     atc.add_method_call(
         app_id=CONTRACT_APP_ID,
         method=method,
@@ -146,7 +153,11 @@ def _submit_record_settlement(
             counterparty,           # counterparty address
             True,                   # settled=True
         ],
-        boxes=[(CONTRACT_APP_ID, _address_to_box_key(sender))],
+        boxes=[
+            (CONTRACT_APP_ID, b"ag_" + sender_decoded),                # seller score box
+            (CONTRACT_APP_ID, sender_decoded + counterparty_decoded),  # relationship box
+            (CONTRACT_APP_ID, b"ag_" + counterparty_decoded),          # counterparty score box
+        ],
     )
 
     result = atc.execute(algod, wait_rounds=4)
@@ -213,6 +224,45 @@ async def lifespan(app: FastAPI):
     logger.info("Seller-A agent shutting down")
 
 
+# ── x402 payment middleware ─────────────────────────────────────────────────
+# Protects GET /data with a real x402 V2 payment requirement.
+# GoPlausible facilitator verifies and settles the USDC ASA transfer.
+
+def _build_x402_middleware():
+    """Build x402 middleware; returns None if SELLER_ADDRESS not set."""
+    if not SELLER_ADDRESS:
+        logger.warning("SELLER_ADDRESS not set — x402 gate disabled")
+        return None
+    try:
+        from x402.http.middleware.fastapi import payment_middleware_from_config
+        fac = HTTPFacilitatorClient(FacilitatorConfig(url=FACILITATOR_URL))
+        mw_fn = payment_middleware_from_config(
+            routes={
+                "/data": RouteConfig(
+                    accepts=PaymentOption(
+                        scheme="exact",
+                        pay_to=SELLER_ADDRESS,
+                        price="0.01",          # $0.01 USDC
+                        network=ALGORAND_TESTNET_CAIP2,
+                    ),
+                    mime_type="application/json",
+                    description="AgentID seller-A data feed · x402 payment required",
+                ),
+            },
+            facilitator_client=fac,
+            schemes=[{"network": ALGORAND_TESTNET_CAIP2, "server": ExactAvmServerScheme()}],
+            sync_facilitator_on_start=True,
+        )
+        logger.info("x402 middleware configured for /data (USDC $0.01 · %s)", ALGORAND_TESTNET_CAIP2)
+        return mw_fn
+    except Exception as exc:
+        logger.error("Failed to configure x402 middleware: %s", exc)
+        return None
+
+
+_x402_mw = _build_x402_middleware()
+
+
 app = FastAPI(
     title="AgentID Seller-A",
     description="Demo seller agent with x402 payment gating and on-chain reputation recording",
@@ -220,43 +270,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-
-# ── x402 payment middleware ─────────────────────────────────────────────────
-# Applied only when SELLER_ADDRESS is configured, so the app can start without it.
-if SELLER_ADDRESS:
-    try:
-        from x402.http.middleware.fastapi import payment_middleware_from_config
-        from x402.mechanisms.avm.exact.server import ExactAvmScheme
-        from x402.mechanisms.avm import ALGORAND_TESTNET_CAIP2
-
-        _routes = {
-            "/data": {
-                "scheme": "exact",
-                "network": ALGORAND_TESTNET_CAIP2,
-                "pay_to": SELLER_ADDRESS,
-                "price": "$0.001",          # $0.001 USDC per data request
-                "extra": {
-                    "asset_id": USDC_ASA_ID,
-                },
-            }
-        }
-
-        _scheme = {
-            "network": "algorand:*",
-            "server": ExactAvmScheme(),
-        }
-
-        app.middleware("http")(
-            payment_middleware_from_config(
-                routes=_routes,
-                schemes=[_scheme],
-            )
-        )
-        logger.info("x402 payment middleware registered for /data")
-    except ImportError as exc:
-        logger.warning("x402-avm not installed — /data will be unprotected: %s", exc)
-else:
-    logger.warning("SELLER_ADDRESS not set — x402 middleware disabled")
+if _x402_mw is not None:
+    @app.middleware("http")
+    async def x402_middleware(request: Request, call_next):
+        return await _x402_mw(request, call_next)
 
 
 # ── Routes ──────────────────────────────────────────────────────────────────

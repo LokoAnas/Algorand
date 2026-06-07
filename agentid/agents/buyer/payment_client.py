@@ -1,27 +1,23 @@
 """
-x402 payment client for the AgentID buyer agent.
+x402 V2 payment client for the AgentID buyer agent.
 
-Handles the x402 payment flow:
-  1. GET /api/trust/query  →  middleware (port 8000), protected by x402
-  2. If 402 returned, parse WWW-Authenticate / X-Payment-Details, build payment proof
-  3. Retry with X-Payment header
-  4. POST payment to seller endpoint (port 8001)
-
-Supports USDC and EURO asset payments via asset_id parameter.
+Real x402 flow:
+  1. GET /data  →  seller (port 8001)
+  2. Seller returns 402 with PAYMENT-REQUIRED header (base64 JSON)
+  3. Buyer parses payment requirements, builds signed fee-abstracted tx group
+  4. Buyer retries with X-Payment header (base64 JSON PaymentPayload)
+  5. Seller middleware verifies via GoPlausible facilitator → settles on-chain
 """
 
 from __future__ import annotations
 
 import base64
-import json
 import logging
 import os
-import time
 from typing import Any
 
 import httpx
-from algosdk import account, transaction as atxn, encoding
-from algosdk.v2client import algod as algod_client
+from algosdk import account as algo_account, encoding
 
 logger = logging.getLogger(__name__)
 
@@ -39,50 +35,7 @@ def _print_header(msg: str) -> None:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Algorand helpers
-# ─────────────────────────────────────────────────────────────────────────────
-
-def _get_algod() -> algod_client.AlgodClient:
-    """Return an Algod client pointed at testnet."""
-    algod_url = os.getenv("ALGOD_URL", "https://testnet-api.algonode.cloud")
-    algod_token = os.getenv("ALGOD_TOKEN", "")
-    return algod_client.AlgodClient(algod_token, algod_url)
-
-
-def _build_asa_transfer(
-    sender: str,
-    receiver: str,
-    asset_id: int,
-    amount_micro: int,
-    private_key: str,
-) -> str:
-    """
-    Sign an ASA Transfer transaction and return base64-encoded signed bytes.
-    Amount is in micro-units (e.g. 10_000 = $0.01 USDC with 6 decimals).
-    """
-    algod = _get_algod()
-    sp = algod.suggested_params()
-    sp.flat_fee = True
-    sp.fee = 1_000  # minimum fee
-
-    txn = atxn.AssetTransferTxn(
-        sender=sender,
-        receiver=receiver,
-        amt=amount_micro,
-        index=asset_id,
-        sp=sp,
-    )
-
-    signed = txn.sign(private_key)
-    msgpack_str = encoding.msgpack_encode(signed)
-    # msgpack_encode returns a base64 string in algosdk v2; decode to bytes then re-encode for transport
-    raw_bytes = base64.b64decode(msgpack_str)
-    raw = base64.b64encode(raw_bytes).decode()
-    return raw
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Score query (x402-gated)
+# Exceptions
 # ─────────────────────────────────────────────────────────────────────────────
 
 class X402PaymentError(Exception):
@@ -99,9 +52,55 @@ class TrustScoreTooLow(Exception):
         super().__init__(f"Score {score} < floor {floor} (tier: {tier})")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ClientAvmSigner implementation
+# ─────────────────────────────────────────────────────────────────────────────
+
+class _PrivateKeySigner:
+    """
+    Minimal ClientAvmSigner protocol implementation.
+
+    Key format: 64-byte seed+pubkey, base64-encoded (algosdk mnemonic_to_private_key).
+    """
+
+    def __init__(self, private_key_b64: str) -> None:
+        secret = base64.b64decode(private_key_b64)
+        if len(secret) != 64:
+            raise ValueError(f"Invalid key length: expected 64, got {len(secret)}")
+        self._address = encoding.encode_address(secret[32:])
+        # algosdk.Transaction.sign() expects base64 string
+        self._signing_key = base64.b64encode(secret).decode()
+
+    @property
+    def address(self) -> str:
+        return self._address
+
+    def sign_transactions(
+        self,
+        unsigned_txns: list[bytes],
+        indexes_to_sign: list[int],
+    ) -> list[bytes | None]:
+        result: list[bytes | None] = []
+        for i, txn_bytes in enumerate(unsigned_txns):
+            if i not in indexes_to_sign:
+                result.append(None)
+                continue
+            # algosdk.msgpack_decode expects base64 string
+            b64 = base64.b64encode(txn_bytes).decode()
+            txn_obj = encoding.msgpack_decode(b64)
+            signed = txn_obj.sign(self._signing_key)
+            # msgpack_encode returns base64 string → convert to bytes
+            result.append(base64.b64decode(encoding.msgpack_encode(signed)))
+        return result
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Main client
+# ─────────────────────────────────────────────────────────────────────────────
+
 class X402PaymentClient:
     """
-    httpx-based client that transparently handles x402 payment challenges.
+    httpx-based client that performs real x402 V2 payment flows.
 
     Usage:
         client = X402PaymentClient(
@@ -114,7 +113,6 @@ class X402PaymentClient:
         )
         score_data = await client.query_score("SELLER_ADDR...")
         result = await client.pay_seller_usdc("SELLER_ADDR...", amount_micro=10_000)
-        result = await client.pay_seller_euro("SELLER_ADDR...", amount_micro=10_000)
     """
 
     def __init__(
@@ -137,6 +135,14 @@ class X402PaymentClient:
         self.score_floor = score_floor
         self._http = httpx.AsyncClient(timeout=timeout)
 
+        # Lazy-init signer (only if private key is set)
+        self._signer: _PrivateKeySigner | None = None
+        if buyer_private_key:
+            try:
+                self._signer = _PrivateKeySigner(buyer_private_key)
+            except Exception as exc:
+                logger.warning("Could not init signer: %s", exc)
+
     async def aclose(self) -> None:
         await self._http.aclose()
 
@@ -144,59 +150,26 @@ class X402PaymentClient:
 
     async def query_score(self, agent_address: str) -> dict[str, Any]:
         """
-        GET /api/trust/query?agent=<address>
-
-        Middleware may respond with 402; this method builds the payment proof
-        and retries automatically. Returns the full score payload dict.
-
-        Raises TrustScoreTooLow if the middleware returns 402 with
-        AGENTID_SCORE_TOO_LOW (seller score below floor).
+        Read seller's AgentID score via admin endpoint (no x402 payment required).
+        Raises TrustScoreTooLow if below the floor.
         """
-        url = f"{self.middleware_url}/api/trust/query"
-        params = {"agent": agent_address}
-        headers = {
-            "X-AgentID-Agent": self.buyer_address,
-            "X-Buyer-Address": self.buyer_address,
-        }
+        url = f"{self.middleware_url}/api/admin/contract/agent/{agent_address}"
+        resp = await self._http.get(url)
 
-        _print_step(f"querying AgentID for {_short(agent_address)}...")
+        if resp.status_code != 200:
+            raise X402PaymentError(f"Score query failed: HTTP {resp.status_code}")
 
-        resp = await self._http.get(url, params=params, headers=headers)
+        data = resp.json()
+        if "_warning" in data:
+            raise X402PaymentError(f"Score unavailable: {data['_warning']}")
 
-        if resp.status_code == 402:
-            body = _safe_json(resp)
-            # Check if it's an AgentID trust score gate (seller too low)
-            if body.get("code") == "AGENTID_SCORE_TOO_LOW":
-                score = body.get("your_score", 0)
-                tier = body.get("your_tier", "Scout")
-                _print_step(
-                    f"402 Insufficient Trust Score → skipping, trying next provider"
-                )
-                raise TrustScoreTooLow(score=score, floor=self.score_floor, tier=tier)
+        score = data.get("score", 0)
+        tier = data.get("tier", "Scout")
 
-            # Otherwise it's a standard x402 payment challenge — pay and retry
-            _print_step("402 received → composing payment proof for score query...")
-            payment_header = await self._resolve_x402_challenge(
-                resp, asset_id=self.usdc_asset_id, amount_micro=10_000  # $0.01 USDC
-            )
-            headers["X-Payment"] = payment_header
-            resp = await self._http.get(url, params=params, headers=headers)
-            if resp.status_code == 402:
-                body = _safe_json(resp)
-                if body.get("code") == "AGENTID_SCORE_TOO_LOW":
-                    score = body.get("your_score", 0)
-                    tier = body.get("your_tier", "Scout")
-                    _print_step("402 Insufficient Trust Score → skipping, trying next provider")
-                    raise TrustScoreTooLow(score=score, floor=self.score_floor, tier=tier)
-                raise X402PaymentError(
-                    f"Payment rejected by middleware: {body.get('error', resp.text[:120])}"
-                )
-            resp.raise_for_status()
+        if score < self.score_floor:
+            raise TrustScoreTooLow(score=score, floor=self.score_floor, tier=tier)
 
-        elif resp.status_code != 200:
-            resp.raise_for_status()
-
-        return resp.json()
+        return data
 
     # ── Seller payments ───────────────────────────────────────────────────────
 
@@ -205,15 +178,8 @@ class X402PaymentClient:
         seller_address: str,
         amount_micro: int = 10_000,
     ) -> dict[str, Any]:
-        """
-        POST USDC payment to the seller endpoint.
-
-        The seller endpoint at port 8001 is also x402-protected.
-        We handle the 402 → pay → retry cycle, then log the outcome.
-        """
-        _print_step(
-            f"composing atomic group: USDC payment + score_update"
-        )
+        """GET /data on seller with real x402 USDC payment challenge-response."""
+        _print_step("composing atomic group: USDC payment + score_update")
         return await self._pay_seller(
             seller_address=seller_address,
             asset_id=self.usdc_asset_id,
@@ -226,16 +192,9 @@ class X402PaymentClient:
         seller_address: str,
         amount_micro: int = 10_000,
     ) -> dict[str, Any]:
-        """
-        POST EURO payment to the seller endpoint.
-        Uses EURO (Quantos) ASA.
-        """
-        _print_step(
-            f"composing EURO payment for {_short(seller_address)}..."
-        )
-        _print_step(
-            "EURO asset confirmed (Quantos) · atomic group: EURO payment + score_update"
-        )
+        """GET /data on seller with real x402 EURO payment challenge-response."""
+        _print_step(f"composing EURO payment for {_short(seller_address)}...")
+        _print_step("EURO asset confirmed (Quantos) · atomic group: EURO payment + score_update")
         return await self._pay_seller(
             seller_address=seller_address,
             asset_id=self.euro_asset_id,
@@ -251,191 +210,136 @@ class X402PaymentClient:
         currency: str,
     ) -> dict[str, Any]:
         """
-        Core payment flow to seller endpoint.
-
-        1. POST /pay with buyer info
-        2. If 402, resolve challenge, retry with X-Payment header
-        3. Return response body with settlement info
+        Real x402 V2 payment flow:
+          1. GET /data  →  402 with PAYMENT-REQUIRED header
+          2. Parse requirements, build signed fee-abstracted tx group
+          3. Retry with X-Payment header
+          4. Log settlement round
         """
-        _print_step(f"submitting to Algorand testnet...")
+        _print_step("submitting to Algorand testnet...")
 
-        url = f"{self.seller_url}/pay"
-        payload = {
-            "buyer_address": self.buyer_address,
-            "seller_address": seller_address,
-            "asset_id": asset_id,
-            "amount_micro": amount_micro,
-            "currency": currency,
-        }
+        url = f"{self.seller_url}/data"
         req_headers = {
             "X-AgentID-Agent": self.buyer_address,
-            "Content-Type": "application/json",
+            "X-Buyer-Address": self.buyer_address,
         }
 
-        resp = await self._http.post(url, json=payload, headers=req_headers)
+        resp = await self._http.get(url, headers=req_headers)
 
         if resp.status_code == 402:
-            body = _safe_json(resp)
-            if body.get("code") == "AGENTID_SCORE_TOO_LOW":
-                score = body.get("your_score", 0)
-                tier = body.get("your_tier", "Scout")
-                raise TrustScoreTooLow(score=score, floor=self.score_floor, tier=tier)
-
-            # x402 payment challenge from seller
-            payment_header = await self._resolve_x402_challenge(
-                resp, asset_id=asset_id, amount_micro=amount_micro
+            payment_header_val = await self._resolve_x402_v2(
+                resp_402=resp,
+                resource_url=url,
+                preferred_asset_id=asset_id,
+                preferred_amount_micro=amount_micro,
             )
-            req_headers["X-Payment"] = payment_header
-            resp = await self._http.post(url, json=payload, headers=req_headers)
+            # x402 V2 uses Payment-Signature header (not X-Payment)
+            req_headers["Payment-Signature"] = payment_header_val
+            resp = await self._http.get(url, headers=req_headers)
             resp.raise_for_status()
 
         elif resp.status_code != 200:
             resp.raise_for_status()
 
         result = resp.json()
-        new_score = result.get("score", result.get("updated_score", "?"))
+        block = result.get("block") or result.get("agent", {}).get("confirmed_round", "?")
 
         if currency == "USDC":
-            _print_step(
-                f"200 OK · settlement confirmed · score updated → {new_score}"
-            )
+            _print_step(f"200 OK · USDC settlement confirmed · round {block}")
         else:
-            _print_step(
-                f"200 OK · EURO settlement confirmed · score updated → {new_score}"
-            )
+            _print_step(f"200 OK · EURO settlement confirmed · round {block}")
 
         return result
 
-    # ── x402 challenge resolution ─────────────────────────────────────────────
+    # ── x402 V2 challenge resolution ──────────────────────────────────────────
 
-    async def _resolve_x402_challenge(
+    async def _resolve_x402_v2(
         self,
         resp_402: httpx.Response,
-        asset_id: int,
-        amount_micro: int,
+        resource_url: str,
+        preferred_asset_id: int,
+        preferred_amount_micro: int,
     ) -> str:
         """
-        Parse a 402 response, build a signed ASA payment, return X-Payment header value.
+        Parse PAYMENT-REQUIRED header, build signed x402 V2 PaymentPayload.
 
-        The x402-avm protocol encodes payment details in:
-          - WWW-Authenticate header, or
-          - X-Payment-Details / body JSON
+        Uses ExactAvmScheme (x402-avm client SDK) to build the fee-abstracted
+        Algorand transaction group and sign the buyer's ASA transfer.
 
-        We build a signed ASA transfer and encode it as the payment proof.
+        Returns base64-encoded PaymentPayload JSON for X-Payment header.
         """
-        details = self._extract_payment_details(resp_402)
-        receiver = details.get("pay_to") or details.get("receiver", "")
-        encoded_amount = details.get("amount_micro", amount_micro)
+        if self._signer is None:
+            raise X402PaymentError("No private key configured — cannot sign x402 payment")
 
-        if not receiver:
+        # ── Import x402-avm client SDK ────────────────────────────────────────
+        try:
+            from x402.mechanisms.avm.exact import ExactAvmScheme as ExactAvmClientScheme
+            from x402.schemas import PaymentPayload, PaymentRequired, ResourceInfo
+            from x402.http.utils import (
+                decode_payment_required_header,
+                encode_payment_signature_header,
+            )
+            from x402.mechanisms.avm import ALGORAND_TESTNET_CAIP2
+        except ImportError as exc:
+            raise X402PaymentError(f"x402-avm not installed: {exc}") from exc
+
+        # ── Decode payment-required header ────────────────────────────────────
+        pr_raw = resp_402.headers.get("PAYMENT-REQUIRED") or resp_402.headers.get("payment-required")
+        if not pr_raw:
             raise X402PaymentError(
-                f"402 response missing pay_to address. Headers: {dict(resp_402.headers)}"
+                f"402 missing PAYMENT-REQUIRED header. Headers: {dict(resp_402.headers)}"
             )
 
-        # Build signed transaction as payment proof
-        signed_txn_b64 = _build_asa_transfer(
-            sender=self.buyer_address,
-            receiver=receiver,
-            asset_id=asset_id,
-            amount_micro=encoded_amount,
-            private_key=self.buyer_private_key,
+        try:
+            payment_required = decode_payment_required_header(pr_raw)
+        except Exception as exc:
+            raise X402PaymentError(f"Could not decode PAYMENT-REQUIRED: {exc}") from exc
+
+        # ── Pick Algorand testnet requirement ─────────────────────────────────
+        req = None
+        for option in payment_required.accepts:
+            net = str(option.network)
+            if "algorand" in net.lower() and ("testnet" in net.lower() or "SGO1" in net):
+                req = option
+                break
+
+        if req is None:
+            # Fallback: pick first option
+            if payment_required.accepts:
+                req = payment_required.accepts[0]
+            else:
+                raise X402PaymentError("No payment options in PAYMENT-REQUIRED response")
+
+        logger.info(
+            "x402 challenge: scheme=%s network=%s amount=%s asset=%s pay_to=%s",
+            req.scheme, req.network, req.amount, req.asset, req.pay_to[:8] + "...",
+        )
+        _print_step(
+            f"x402 challenge: {req.amount} µUSTC → {req.pay_to[:8]}... "
+            f"(fee payer: {str(req.extra.get('feePayer', ''))[:8]}...)"
         )
 
-        # Encode payment proof as JSON (x402-avm scheme)
-        proof = {
-            "scheme": "exact",
-            "network": "algorand:testnet",
-            "payload": {
-                "signed_transaction": signed_txn_b64,
-                "asset_id": asset_id,
-                "amount_micro": encoded_amount,
-                "sender": self.buyer_address,
-                "receiver": receiver,
-            },
-        }
-        proof_json = json.dumps(proof)
-        proof_b64 = base64.b64encode(proof_json.encode()).decode()
-        return proof_b64
+        # ── Build payment payload via ExactAvmScheme ─────────────────────────
+        algod_url = os.getenv("ALGOD_URL", "https://testnet-api.algonode.cloud")
+        scheme = ExactAvmClientScheme(self._signer, algod_url=algod_url)
 
-    @staticmethod
-    def _extract_payment_details(resp: httpx.Response) -> dict[str, Any]:
-        """
-        Extract pay_to, amount, asset_id from a 402 response.
-
-        Checks in order:
-          0. payment-required header (x402 v2 standard — base64 JSON with accepts[])
-          1. Response JSON body
-          2. X-Payment-Details header (base64 JSON)
-          3. WWW-Authenticate header (Bearer realm=...)
-        """
-        # 0. x402 v2 payment-required header (primary path for goplausible facilitator)
-        pr_header = resp.headers.get("payment-required", "")
-        if pr_header:
-            try:
-                decoded = base64.b64decode(pr_header + "==").decode()
-                pr_data = json.loads(decoded)
-                accepts = pr_data.get("accepts", [])
-                if accepts:
-                    # Pick first Algorand testnet option
-                    option = accepts[0]
-                    for opt in accepts:
-                        if "algorand" in opt.get("network", "").lower():
-                            option = opt
-                            break
-                    pay_to = option.get("payTo") or option.get("pay_to", "")
-                    # amount from extra or default
-                    extra = option.get("extra", {})
-                    amount_micro = extra.get("amount", extra.get("amount_micro", 10_000))
-                    asset_id = extra.get("assetId") or extra.get("asset_id", 0)
-                    if pay_to:
-                        return {
-                            "pay_to": pay_to,
-                            "amount_micro": amount_micro,
-                            "asset_id": asset_id,
-                        }
-            except Exception:
-                pass
-
-        # 1. JSON body
         try:
-            body = resp.json()
-            if isinstance(body, dict):
-                details: dict[str, Any] = {}
-                # Direct fields
-                for field in ("pay_to", "receiver", "amount_micro", "asset_id", "price"):
-                    if field in body:
-                        details[field] = body[field]
-                # Nested under "payment_details"
-                if "payment_details" in body:
-                    details.update(body["payment_details"])
-                if details.get("pay_to") or details.get("receiver"):
-                    return details
-        except Exception:
-            pass
+            inner_payload = scheme.create_payment_payload(req)
+        except Exception as exc:
+            raise X402PaymentError(f"Failed to build payment group: {exc}") from exc
 
-        # 2. X-Payment-Details header
-        raw_details = resp.headers.get("X-Payment-Details", "")
-        if raw_details:
-            try:
-                decoded = base64.b64decode(raw_details + "==").decode()
-                return json.loads(decoded)
-            except Exception:
-                pass
+        # ── Wrap in PaymentPayload ────────────────────────────────────────────
+        payment_payload = PaymentPayload(
+            x402_version=2,
+            payload=inner_payload,
+            accepted=req,
+            resource=ResourceInfo(url=resource_url),
+            extensions={},
+        )
 
-        # 3. WWW-Authenticate  e.g. Bearer realm="...", pay_to="ADDR..."
-        www_auth = resp.headers.get("WWW-Authenticate", "")
-        if www_auth:
-            result: dict[str, Any] = {}
-            for part in www_auth.split(","):
-                part = part.strip()
-                if "=" in part:
-                    k, _, v = part.partition("=")
-                    result[k.strip().lstrip("Bearer ").strip()] = v.strip().strip('"')
-            if result:
-                return result
-
-        # Fallback — return empty dict, caller will raise
-        return {}
+        encoded = encode_payment_signature_header(payment_payload)
+        _print_step("payment proof signed · submitting with Payment-Signature header")
+        return encoded
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -443,14 +347,6 @@ class X402PaymentClient:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _short(address: str) -> str:
-    """Return a short label like 'seller-A' or first 8 chars of address."""
     if len(address) > 10:
         return f"{address[:4]}...{address[-4:]}"
     return address
-
-
-def _safe_json(resp: httpx.Response) -> dict[str, Any]:
-    try:
-        return resp.json()
-    except Exception:
-        return {}

@@ -190,17 +190,17 @@ def issue_certificate(scenarios_passed: int) -> None:
     signer = AccountTransactionSigner(deployer_key)
 
     import algosdk.encoding as enc
-    box_name = enc.decode_address(SELLER_A_ADDRESS)
+    box_name = b"ag_" + enc.decode_address(SELLER_A_ADDRESS)
 
     sp = algod.suggested_params()
     sp.flat_fee = True
     sp.fee = 2_000
 
-    cert_abi = ABIMethod({
+    cert_abi = ABIMethod.undictify({
         "name": "set_sandbox_certified",
         "args": [
             {"type": "address", "name": "agent"},
-            {"type": "uint8", "name": "scenarios_passed"},
+            {"type": "uint64", "name": "scenarios_passed"},
         ],
         "returns": {"type": "void"},
     })

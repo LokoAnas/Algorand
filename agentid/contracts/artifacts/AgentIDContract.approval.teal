@@ -42,7 +42,7 @@ main_create_NoOp@21:
 
 // agentid.AgentIDContract.bootstrap[routing]() -> void:
 bootstrap:
-    // agentid.py:111
+    // agentid.py:112
     // @arc4.abimethod(allow_actions=["NoOp"], create="require")
     txna ApplicationArgs 1
     dup
@@ -58,12 +58,12 @@ bootstrap:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:118
+    // agentid.py:119
     // self.admin.value = Txn.sender
     bytec_3 // "admin"
     txn Sender
     app_global_put
-    // agentid.py:119
+    // agentid.py:120
     // self.euro_oracle.value = Account(euro_oracle.bytes)
     intc_2 // 32
     uncover 3
@@ -72,7 +72,7 @@ bootstrap:
     bytec 6 // "euro_oracle"
     uncover 3
     app_global_put
-    // agentid.py:120
+    // agentid.py:121
     // self.sandbox_authority.value = Account(sandbox_authority.bytes)
     intc_2 // 32
     ==
@@ -80,17 +80,17 @@ bootstrap:
     bytec 8 // "sandbox_authority"
     swap
     app_global_put
-    // agentid.py:121
+    // agentid.py:122
     // self.dispute_counter.value = UInt64(0)
     bytec 4 // "dispute_counter"
     intc_0 // 0
     app_global_put
-    // agentid.py:122
+    // agentid.py:123
     // self.total_agents.value = UInt64(0)
     bytec 5 // "total_agents"
     intc_0 // 0
     app_global_put
-    // agentid.py:111
+    // agentid.py:112
     // @arc4.abimethod(allow_actions=["NoOp"], create="require")
     intc_1 // 1
     return
@@ -98,7 +98,7 @@ bootstrap:
 
 // agentid.AgentIDContract.register_agent[routing]() -> void:
 register_agent:
-    // agentid.py:128
+    // agentid.py:129
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -110,7 +110,7 @@ register_agent:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    // agentid.py:134
+    // agentid.py:135
     // assert not self.agents.maybe(Txn.sender)[1], "already registered"
     bytec_0 // 0x61675f
     txn Sender
@@ -119,15 +119,15 @@ register_agent:
     bury 1
     !
     assert // already registered
-    // agentid.py:143
+    // agentid.py:144
     // last_update_block=arc4.UInt64(Global.round),
     global Round
     itob
-    // agentid.py:159
+    // agentid.py:160
     // created_at_block=arc4.UInt64(Global.round),
     global Round
     itob
-    // agentid.py:136-160
+    // agentid.py:137-161
     // record = AgentRecord(
     //     did=did,
     //     settlement_count=arc4.UInt64(0),
@@ -162,7 +162,7 @@ register_agent:
     concat
     swap
     concat
-    // agentid.py:161
+    // agentid.py:162
     // self.agents[Txn.sender] = record.copy()
     bytec_0 // 0x61675f
     txn Sender
@@ -172,7 +172,7 @@ register_agent:
     pop
     swap
     box_put
-    // agentid.py:162
+    // agentid.py:163
     // self.total_agents.value = self.total_agents.value + UInt64(1)
     intc_0 // 0
     bytec 5 // "total_agents"
@@ -183,7 +183,7 @@ register_agent:
     bytec 5 // "total_agents"
     swap
     app_global_put
-    // agentid.py:128
+    // agentid.py:129
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -193,7 +193,7 @@ register_agent:
 record_settlement:
     intc_0 // 0
     pushbytes ""
-    // agentid.py:168
+    // agentid.py:169
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -219,28 +219,28 @@ record_settlement:
     intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // agentid.py:181
+    // agentid.py:182
     // agent = Txn.sender
     txn Sender
-    // agentid.py:182
+    // agentid.py:183
     // assert self.agents.maybe(agent)[1], "agent not registered"
     bytec_0 // 0x61675f
-    // agentid.py:181
+    // agentid.py:182
     // agent = Txn.sender
     txn Sender
-    // agentid.py:182
+    // agentid.py:183
     // assert self.agents.maybe(agent)[1], "agent not registered"
     concat
     dupn 2
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:183
+    // agentid.py:184
     // record = self.agents.maybe(agent)[0].copy()
     box_get
     pop
     dup
-    // agentid.py:185
+    // agentid.py:186
     // blocks_elapsed = Global.round - record.last_update_block.native
     global Round
     dig 1
@@ -248,20 +248,20 @@ record_settlement:
     extract_uint64
     -
     swap
-    // agentid.py:189
+    // agentid.py:190
     // self._apply_decay(record.time_weighted_volume.native, blocks_elapsed)
     pushint 34
     extract_uint64
     dup
-    // agentid.py:807
+    // agentid.py:808
     // if volume == UInt64(0):
     bnz record_settlement_after_if_else@10
-    // agentid.py:808
+    // agentid.py:809
     // return UInt64(0)
     intc_0 // 0
 
 record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
-    // agentid.py:187-190
+    // agentid.py:188-191
     // # Decay existing time-weighted volume and add new settlement
     // record.time_weighted_volume = arc4.UInt64(
     //     self._apply_decay(record.time_weighted_volume.native, blocks_elapsed)
@@ -271,13 +271,13 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     swap
     replace2 34
     bury 3
-    // agentid.py:192
+    // agentid.py:193
     // if settled.native:
     dig 5
     intc_0 // 0
     getbit
     bz record_settlement_after_if_else@5
-    // agentid.py:194
+    // agentid.py:195
     // record.confirmed_settlements.native + 1
     dig 2
     dup
@@ -285,13 +285,13 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     extract_uint64
     intc_1 // 1
     +
-    // agentid.py:193-195
+    // agentid.py:194-196
     // record.confirmed_settlements = arc4.UInt64(
     //     record.confirmed_settlements.native + 1
     // )
     itob
     replace2 10
-    // agentid.py:198
+    // agentid.py:199
     // record.time_weighted_volume.native + amount.native * 1000
     dup
     pushint 34
@@ -303,7 +303,7 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     *
     uncover 2
     +
-    // agentid.py:196-199
+    // agentid.py:197-200
     // # Scale amount by 1000 for time-weighted volume precision
     // record.time_weighted_volume = arc4.UInt64(
     //     record.time_weighted_volume.native + amount.native * 1000
@@ -312,52 +312,49 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     uncover 2
     swap
     replace2 34
-    // agentid.py:201
+    // agentid.py:202
     // record.total_volume.native + amount.native
     dup
     pushint 18
     extract_uint64
     uncover 2
     +
-    // agentid.py:200-202
+    // agentid.py:201-203
     // record.total_volume = arc4.UInt64(
     //     record.total_volume.native + amount.native
     // )
     itob
     replace2 18
     bury 3
-    // agentid.py:204-205
+    // agentid.py:205-206
     // # Track unique counterparties
     // cp_key = self._counterparty_key(agent, Account(counterparty.bytes))
     intc_2 // 32
     dig 7
     ==
     assert // Address length is 32 bytes
-    // agentid.py:841
+    // agentid.py:842
     // return agent.bytes + counterparty.bytes
     dig 4
     dig 8
     concat
-    // agentid.py:206
-    // _cval, seen = self.counterparties.maybe(cp_key)
-    pushbytes 0x63705f
-    swap
-    concat
     dup
     bury 12
+    // agentid.py:207
+    // _cval, seen = self.counterparties.maybe(cp_key)
     box_len
     bury 1
-    // agentid.py:207
+    // agentid.py:208
     // if not seen:
     bnz record_settlement_after_if_else@5
-    // agentid.py:208
+    // agentid.py:209
     // self.counterparties[cp_key] = UInt64(1)
     intc_1 // 1
     itob
     dig 11
     swap
     box_put
-    // agentid.py:210
+    // agentid.py:211
     // record.unique_counterparty_count.native + 1
     dig 2
     dup
@@ -365,7 +362,7 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     extract_uint64
     intc_1 // 1
     +
-    // agentid.py:209-211
+    // agentid.py:210-212
     // record.unique_counterparty_count = arc4.UInt64(
     //     record.unique_counterparty_count.native + 1
     // )
@@ -374,7 +371,7 @@ record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15:
     bury 3
 
 record_settlement_after_if_else@5:
-    // agentid.py:213
+    // agentid.py:214
     // record.settlement_count = arc4.UInt64(record.settlement_count.native + 1)
     dig 2
     dup
@@ -384,17 +381,17 @@ record_settlement_after_if_else@5:
     +
     itob
     replace2 2
-    // agentid.py:214
+    // agentid.py:215
     // record.last_update_block = arc4.UInt64(Global.round)
     global Round
     itob
     replace2 42
-    // agentid.py:216-217
+    // agentid.py:217-218
     // # Invalidate cached score
     // record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:219
+    // agentid.py:220
     // self.agents[agent] = record.copy()
     dig 4
     dup
@@ -402,64 +399,64 @@ record_settlement_after_if_else@5:
     pop
     swap
     box_put
-    // agentid.py:168
+    // agentid.py:169
     // @arc4.abimethod
     intc_1 // 1
     return
 
 record_settlement_after_if_else@10:
-    // agentid.py:809
+    // agentid.py:810
     // days = blocks_elapsed // UInt64(BLOCKS_PER_SCORING_DAY)
     dig 1
     pushint 1440
     /
     dup
     bury 11
-    // agentid.py:810
+    // agentid.py:811
     // if days == UInt64(0):
     bnz record_settlement_after_if_else@12
     dup
-    // agentid.py:189
+    // agentid.py:190
     // self._apply_decay(record.time_weighted_volume.native, blocks_elapsed)
     b record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15
 
 record_settlement_after_if_else@12:
-    // agentid.py:812
+    // agentid.py:813
     // if days >= UInt64(99):
     dig 9
     pushint 99
     >=
     bz record_settlement_after_if_else@14
-    // agentid.py:813-814
+    // agentid.py:814-815
     // # Near-zero after 99 scoring-days
     // return volume // UInt64(100)
     dup
     intc_3 // 100
     /
-    // agentid.py:189
+    // agentid.py:190
     // self._apply_decay(record.time_weighted_volume.native, blocks_elapsed)
     b record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15
 
 record_settlement_after_if_else@14:
-    // agentid.py:815
+    // agentid.py:816
     // retention = UInt64(100) - days
     intc_3 // 100
     dig 10
     -
-    // agentid.py:816
+    // agentid.py:817
     // return (volume * retention) // UInt64(100)
     dig 1
     *
     intc_3 // 100
     /
-    // agentid.py:189
+    // agentid.py:190
     // self._apply_decay(record.time_weighted_volume.native, blocks_elapsed)
     b record_settlement_after_inlined_agentid.AgentIDContract._apply_decay@15
 
 
 // agentid.AgentIDContract.read_score[routing]() -> void:
 read_score:
-    // agentid.py:225
+    // agentid.py:226
     // @arc4.abimethod(readonly=True)
     txna ApplicationArgs 1
     dup
@@ -468,12 +465,12 @@ read_score:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:232
+    // agentid.py:233
     // agent_account = Account(agent.bytes)
     intc_2 // 32
     ==
     assert // Address length is 32 bytes
-    // agentid.py:233
+    // agentid.py:234
     // assert self.agents.maybe(agent_account)[1], "agent not registered"
     bytec_0 // 0x61675f
     swap
@@ -482,31 +479,31 @@ read_score:
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:234
+    // agentid.py:235
     // record = self.agents.maybe(agent_account)[0].copy()
     box_get
     pop
     dup
-    // agentid.py:235
+    // agentid.py:236
     // current_block = Global.round
     global Round
     dup
     uncover 2
-    // agentid.py:236
+    // agentid.py:237
     // cache_age = current_block - record.score_cached_at_block.native
     pushint 131
     extract_uint64
     dup
     cover 2
     -
-    // agentid.py:238
+    // agentid.py:239
     // if cache_age <= UInt64(STALENESS_WINDOW_BLOCKS) and record.score_cached_at_block.native > 0:
     intc_3 // 100
     <=
     bz read_score_after_if_else@4
     dup
     bz read_score_after_if_else@4
-    // agentid.py:239
+    // agentid.py:240
     // return self._build_score_result(record, is_cached=True)
     dig 2
     intc_1 // 1
@@ -514,7 +511,7 @@ read_score:
     pop
 
 read_score_after_inlined_agentid.AgentIDContract.read_score@5:
-    // agentid.py:225
+    // agentid.py:226
     // @arc4.abimethod(readonly=True)
     bytec 7 // 0x151f7c75
     swap
@@ -524,7 +521,7 @@ read_score_after_inlined_agentid.AgentIDContract.read_score@5:
     return
 
 read_score_after_if_else@4:
-    // agentid.py:245
+    // agentid.py:246
     // ) = self._compute_score(record, current_block)
     dig 2
     dig 2
@@ -533,7 +530,7 @@ read_score_after_if_else@4:
     callsub _compute_score
     cover 6
     popn 5
-    // agentid.py:247-249
+    // agentid.py:248-250
     // # Write fresh cache (only possible if NOT readonly — this branch is unreachable
     // # in readonly calls, but compiles fine; callers use non-readonly to refresh)
     // record.cached_score = arc4.UInt64(final_score)
@@ -542,12 +539,12 @@ read_score_after_if_else@4:
     uncover 2
     swap
     replace2 123
-    // agentid.py:250
+    // agentid.py:251
     // record.score_cached_at_block = arc4.UInt64(current_block)
     uncover 2
     itob
     replace2 131
-    // agentid.py:251
+    // agentid.py:252
     // record.caution_flag = arc4.Bool(final_score < UInt64(CAUTION_SCORE_THRESHOLD))
     swap
     pushint 20
@@ -561,7 +558,7 @@ read_score_after_if_else@4:
     intc 5 // 1113
     swap
     setbit
-    // agentid.py:253
+    // agentid.py:254
     // self.agents[agent_account] = record.copy()
     dig 4
     dup
@@ -569,19 +566,19 @@ read_score_after_if_else@4:
     pop
     dig 1
     box_put
-    // agentid.py:255
+    // agentid.py:256
     // return self._build_score_result(record, is_cached=False)
     intc_0 // 0
     callsub _build_score_result
     pop
-    // agentid.py:225
+    // agentid.py:226
     // @arc4.abimethod(readonly=True)
     b read_score_after_inlined_agentid.AgentIDContract.read_score@5
 
 
 // agentid.AgentIDContract.refresh_score[routing]() -> void:
 refresh_score:
-    // agentid.py:257
+    // agentid.py:258
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -590,12 +587,12 @@ refresh_score:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:264
+    // agentid.py:265
     // agent_account = Account(agent.bytes)
     intc_2 // 32
     ==
     assert // Address length is 32 bytes
-    // agentid.py:265
+    // agentid.py:266
     // assert self.agents.maybe(agent_account)[1], "agent not registered"
     bytec_0 // 0x61675f
     swap
@@ -604,34 +601,34 @@ refresh_score:
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:266
+    // agentid.py:267
     // record = self.agents.maybe(agent_account)[0].copy()
     dup
     box_get
     pop
-    // agentid.py:267
+    // agentid.py:268
     // current_block = Global.round
     global Round
-    // agentid.py:272
+    // agentid.py:273
     // ) = self._compute_score(record, current_block)
     swap
     dig 1
     callsub _compute_score
     cover 6
     popn 5
-    // agentid.py:274
+    // agentid.py:275
     // record.cached_score = arc4.UInt64(final_score)
     dup
     itob
     uncover 2
     swap
     replace2 123
-    // agentid.py:275
+    // agentid.py:276
     // record.score_cached_at_block = arc4.UInt64(current_block)
     uncover 2
     itob
     replace2 131
-    // agentid.py:276
+    // agentid.py:277
     // record.caution_flag = arc4.Bool(final_score < UInt64(CAUTION_SCORE_THRESHOLD))
     swap
     pushint 20
@@ -645,7 +642,7 @@ refresh_score:
     intc 5 // 1113
     swap
     setbit
-    // agentid.py:278
+    // agentid.py:279
     // self.agents[agent_account] = record.copy()
     dig 1
     box_del
@@ -653,12 +650,12 @@ refresh_score:
     swap
     dig 1
     box_put
-    // agentid.py:279
+    // agentid.py:280
     // return self._build_score_result(record, is_cached=False)
     intc_0 // 0
     callsub _build_score_result
     pop
-    // agentid.py:257
+    // agentid.py:258
     // @arc4.abimethod
     bytec 7 // 0x151f7c75
     swap
@@ -670,38 +667,38 @@ refresh_score:
 
 // agentid.AgentIDContract.stake_on_agent[routing]() -> void:
 stake_on_agent:
-    // agentid.py:294
+    // agentid.py:295
     // assert self.agents.maybe(agent)[1], "agent not registered"
     bytec_0 // 0x61675f
-    // agentid.py:293
+    // agentid.py:294
     // agent = Txn.sender
     txn Sender
-    // agentid.py:294
+    // agentid.py:295
     // assert self.agents.maybe(agent)[1], "agent not registered"
     concat
     dup
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:295
+    // agentid.py:296
     // record = self.agents.maybe(agent)[0].copy()
     dup
     box_get
     pop
-    // agentid.py:297-298
+    // agentid.py:298-299
     // # Determine staked amount from the payment in the group
     // payment_amount = op.GTxn.amount(Txn.group_index - 1)
     txn GroupIndex
     intc_1 // 1
     -
     gtxns Amount
-    // agentid.py:299
+    // agentid.py:300
     // assert payment_amount >= UInt64(1_000_000), "minimum stake is 1 ALGO"
     dup
     pushint 1000000
     >=
     assert // minimum stake is 1 ALGO
-    // agentid.py:304-309
+    // agentid.py:305-310
     // # Deposit into Folks Finance xALGO pool via inner transaction
     // result = itxn.ApplicationCall(
     //     app_id=Application(xalgo_app),
@@ -709,24 +706,24 @@ stake_on_agent:
     //     fee=UInt64(2000),
     // ).submit()
     itxn_begin
-    // agentid.py:307
+    // agentid.py:308
     // app_args=(b"depositAlgo",),
     pushbytes 0x6465706f736974416c676f
     itxn_field ApplicationArgs
-    // agentid.py:301
+    // agentid.py:302
     // xalgo_app = UInt64(XALGO_APP_ID_TESTNET)
     pushint 730430673
     itxn_field ApplicationID
-    // agentid.py:304-305
+    // agentid.py:305-306
     // # Deposit into Folks Finance xALGO pool via inner transaction
     // result = itxn.ApplicationCall(
     pushint 6 // appl
     itxn_field TypeEnum
-    // agentid.py:308
+    // agentid.py:309
     // fee=UInt64(2000),
     pushint 2000
     itxn_field Fee
-    // agentid.py:304-309
+    // agentid.py:305-310
     // # Deposit into Folks Finance xALGO pool via inner transaction
     // result = itxn.ApplicationCall(
     //     app_id=Application(xalgo_app),
@@ -734,7 +731,7 @@ stake_on_agent:
     //     fee=UInt64(2000),
     // ).submit()
     itxn_submit
-    // agentid.py:310-312
+    // agentid.py:311-313
     // # xALGO received = payment_amount (1:1 approximate at launch)
     // # In practice, the exchange rate is > 1 ALGO per xALGO
     // record.xalgo_balance = arc4.UInt64(record.xalgo_balance.native + payment_amount)
@@ -747,7 +744,7 @@ stake_on_agent:
     uncover 2
     swap
     replace2 58
-    // agentid.py:317
+    // agentid.py:318
     // record.stake_algo = arc4.UInt64(record.stake_algo.native + payment_amount)
     dup
     pushint 50
@@ -756,17 +753,17 @@ stake_on_agent:
     +
     itob
     replace2 50
-    // agentid.py:318
+    // agentid.py:319
     // record.score_cached_at_block = arc4.UInt64(0)  # invalidate cache
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:319
+    // agentid.py:320
     // self.agents[agent] = record.copy()
     dig 1
     box_del
     pop
     box_put
-    // agentid.py:285
+    // agentid.py:286
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -775,7 +772,7 @@ stake_on_agent:
 // agentid.AgentIDContract.slash_stake[routing]() -> void:
 slash_stake:
     pushbytes ""
-    // agentid.py:321
+    // agentid.py:322
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -790,7 +787,7 @@ slash_stake:
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // agentid.py:331
+    // agentid.py:332
     // assert Txn.sender == self.admin.value, "admin only"
     txn Sender
     intc_0 // 0
@@ -799,13 +796,13 @@ slash_stake:
     assert // check self.admin exists
     ==
     assert // admin only
-    // agentid.py:333
+    // agentid.py:334
     // agent_account = Account(agent.bytes)
     intc_2 // 32
     uncover 2
     ==
     assert // Address length is 32 bytes
-    // agentid.py:334
+    // agentid.py:335
     // assert self.agents.maybe(agent_account)[1], "agent not registered"
     bytec_0 // 0x61675f
     uncover 2
@@ -816,18 +813,18 @@ slash_stake:
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:335
+    // agentid.py:336
     // record = self.agents.maybe(agent_account)[0].copy()
     box_get
     pop
     dup
     uncover 2
-    // agentid.py:336
+    // agentid.py:337
     // actual_slash = slash_amount.native
     btoi
     dup
     uncover 2
-    // agentid.py:337
+    // agentid.py:338
     // if actual_slash > record.stake_algo.native:
     pushint 50
     extract_uint64
@@ -839,7 +836,7 @@ slash_stake:
     bury 2
 
 slash_stake_after_if_else@3:
-    // agentid.py:340
+    // agentid.py:341
     // record.stake_algo = arc4.UInt64(record.stake_algo.native - actual_slash)
     dup
     dig 2
@@ -852,7 +849,7 @@ slash_stake_after_if_else@3:
     replace2 50
     dup
     bury 5
-    // agentid.py:341
+    // agentid.py:342
     // if record.xalgo_balance.native >= actual_slash:
     pushint 58
     extract_uint64
@@ -860,7 +857,7 @@ slash_stake_after_if_else@3:
     bury 7
     <=
     bz slash_stake_else_body@5
-    // agentid.py:342
+    // agentid.py:343
     // record.xalgo_balance = arc4.UInt64(record.xalgo_balance.native - actual_slash)
     dig 4
     dig 2
@@ -872,12 +869,12 @@ slash_stake_after_if_else@3:
     bury 3
 
 slash_stake_after_if_else@6:
-    // agentid.py:346
+    // agentid.py:347
     // record.score_cached_at_block = arc4.UInt64(0)
     dig 2
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:347
+    // agentid.py:348
     // self.agents[agent_account] = record.copy()
     dig 4
     dup
@@ -885,13 +882,13 @@ slash_stake_after_if_else@6:
     pop
     swap
     box_put
-    // agentid.py:321
+    // agentid.py:322
     // @arc4.abimethod
     intc_1 // 1
     return
 
 slash_stake_else_body@5:
-    // agentid.py:344
+    // agentid.py:345
     // record.xalgo_balance = arc4.UInt64(0)
     dig 2
     bytec_1 // 0x0000000000000000
@@ -904,7 +901,7 @@ slash_stake_else_body@5:
 unstake_from_agent:
     pushbytes ""
     dup
-    // agentid.py:349
+    // agentid.py:350
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -912,32 +909,32 @@ unstake_from_agent:
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // agentid.py:352
+    // agentid.py:353
     // agent = Txn.sender
     txn Sender
-    // agentid.py:353
+    // agentid.py:354
     // assert self.agents.maybe(agent)[1], "agent not registered"
     bytec_0 // 0x61675f
-    // agentid.py:352
+    // agentid.py:353
     // agent = Txn.sender
     txn Sender
-    // agentid.py:353
+    // agentid.py:354
     // assert self.agents.maybe(agent)[1], "agent not registered"
     concat
     dupn 2
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:354
+    // agentid.py:355
     // record = self.agents.maybe(agent)[0].copy()
     box_get
     pop
     dup
-    // agentid.py:355
+    // agentid.py:356
     // available = UInt64(0)
     intc_0 // 0
     swap
-    // agentid.py:356
+    // agentid.py:357
     // if record.stake_algo.native > record.pending_dispute_stake.native:
     dup
     pushint 50
@@ -950,14 +947,14 @@ unstake_from_agent:
     cover 2
     >
     bz unstake_from_agent_after_if_else@3
-    // agentid.py:357
+    // agentid.py:358
     // available = record.stake_algo.native - record.pending_dispute_stake.native
     dup2
     -
     bury 3
 
 unstake_from_agent_after_if_else@3:
-    // agentid.py:359
+    // agentid.py:360
     // assert amount.native <= available, "insufficient withdrawable stake"
     dig 6
     btoi
@@ -967,7 +964,7 @@ unstake_from_agent_after_if_else@3:
     dig 4
     <=
     assert // insufficient withdrawable stake
-    // agentid.py:361
+    // agentid.py:362
     // record.stake_algo = arc4.UInt64(record.stake_algo.native - amount.native)
     dig 2
     dig 1
@@ -978,7 +975,7 @@ unstake_from_agent_after_if_else@3:
     replace2 50
     dup
     bury 6
-    // agentid.py:362
+    // agentid.py:363
     // if record.xalgo_balance.native >= amount.native:
     pushint 58
     extract_uint64
@@ -986,7 +983,7 @@ unstake_from_agent_after_if_else@3:
     bury 11
     <=
     bz unstake_from_agent_else_body@5
-    // agentid.py:363
+    // agentid.py:364
     // record.xalgo_balance = arc4.UInt64(record.xalgo_balance.native - amount.native)
     dig 8
     dig 8
@@ -998,7 +995,7 @@ unstake_from_agent_after_if_else@3:
     bury 4
 
 unstake_from_agent_after_if_else@6:
-    // agentid.py:367-372
+    // agentid.py:368-373
     // # Return ALGO to agent via inner payment
     // itxn.Payment(
     //     receiver=agent,
@@ -1010,16 +1007,16 @@ unstake_from_agent_after_if_else@6:
     itxn_field Amount
     dig 5
     itxn_field Receiver
-    // agentid.py:367-368
+    // agentid.py:368-369
     // # Return ALGO to agent via inner payment
     // itxn.Payment(
     intc_1 // pay
     itxn_field TypeEnum
-    // agentid.py:371
+    // agentid.py:372
     // fee=UInt64(1000),
     intc 4 // 1000
     itxn_field Fee
-    // agentid.py:367-372
+    // agentid.py:368-373
     // # Return ALGO to agent via inner payment
     // itxn.Payment(
     //     receiver=agent,
@@ -1027,12 +1024,12 @@ unstake_from_agent_after_if_else@6:
     //     fee=UInt64(1000),
     // ).submit()
     itxn_submit
-    // agentid.py:374
+    // agentid.py:375
     // record.score_cached_at_block = arc4.UInt64(0)
     dig 3
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:375
+    // agentid.py:376
     // self.agents[agent] = record.copy()
     dig 5
     dup
@@ -1040,13 +1037,13 @@ unstake_from_agent_after_if_else@6:
     pop
     swap
     box_put
-    // agentid.py:349
+    // agentid.py:350
     // @arc4.abimethod
     intc_1 // 1
     return
 
 unstake_from_agent_else_body@5:
-    // agentid.py:365
+    // agentid.py:366
     // record.xalgo_balance = arc4.UInt64(0)
     dig 3
     bytec_1 // 0x0000000000000000
@@ -1057,7 +1054,7 @@ unstake_from_agent_else_body@5:
 
 // agentid.AgentIDContract.file_dispute[routing]() -> void:
 file_dispute:
-    // agentid.py:381
+    // agentid.py:382
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1072,16 +1069,16 @@ file_dispute:
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // agentid.py:394
+    // agentid.py:395
     // disputer = Txn.sender
     txn Sender
-    // agentid.py:395
+    // agentid.py:396
     // disputed = Account(disputed_agent.bytes)
     intc_2 // 32
     uncover 3
     ==
     assert // Address length is 32 bytes
-    // agentid.py:397
+    // agentid.py:398
     // assert self.agents.maybe(disputed)[1], "disputed agent not registered"
     bytec_0 // 0x61675f
     dig 3
@@ -1090,38 +1087,38 @@ file_dispute:
     box_len
     bury 1
     assert // disputed agent not registered
-    // agentid.py:398
+    // agentid.py:399
     // record = self.agents.maybe(disputed)[0].copy()
     dup
     box_get
     pop
     cover 3
-    // agentid.py:400-401
+    // agentid.py:401-402
     // # Verify Rule A stake (preceding Payment tx in the group)
     // stake_payment = op.GTxn.amount(Txn.group_index - 1)
     txn GroupIndex
     intc_1 // 1
     -
     gtxns Amount
-    // agentid.py:402
+    // agentid.py:403
     // required_stake = tx_amount.native * UInt64(DISPUTE_STAKE_MULTIPLIER)
     dig 3
     btoi
     dup
     pushint 2
     *
-    // agentid.py:403
+    // agentid.py:404
     // assert stake_payment >= required_stake, "insufficient dispute stake"
     dig 2
     <=
     assert // insufficient dispute stake
-    // agentid.py:405
+    // agentid.py:406
     // dispute_id = self.dispute_counter.value
     intc_0 // 0
     bytec 4 // "dispute_counter"
     app_global_get_ex
     assert // check self.dispute_counter exists
-    // agentid.py:406
+    // agentid.py:407
     // self.dispute_counter.value = dispute_id + UInt64(1)
     dup
     intc_1 // 1
@@ -1129,18 +1126,18 @@ file_dispute:
     bytec 4 // "dispute_counter"
     swap
     app_global_put
-    // agentid.py:408
+    // agentid.py:409
     // dispute_key = op.itob(dispute_id)
     itob
-    // agentid.py:414
+    // agentid.py:415
     // stake_locked=arc4.UInt64(stake_payment),
     dig 2
     itob
-    // agentid.py:415
+    // agentid.py:416
     // filed_at_block=arc4.UInt64(Global.round),
     global Round
     itob
-    // agentid.py:410-418
+    // agentid.py:411-419
     // dispute = DisputeRecord(
     //     disputer=arc4.Address(disputer.bytes),
     //     disputed_agent=arc4.Address(disputed.bytes),
@@ -1161,21 +1158,21 @@ file_dispute:
     concat
     bytec_2 // 0x00
     concat
-    // agentid.py:419
+    // agentid.py:420
     // self.disputes[dispute_key] = dispute.copy()
     bytec 9 // 0x64705f
     dig 2
     concat
     swap
     box_put
-    // agentid.py:423
+    // agentid.py:424
     // record.pending_dispute_stake.native + stake_payment
     dig 4
     pushint 90
     extract_uint64
     uncover 3
     +
-    // agentid.py:421-424
+    // agentid.py:422-425
     // # Lock stake in pending pool (recorded on the disputed agent's record)
     // record.pending_dispute_stake = arc4.UInt64(
     //     record.pending_dispute_stake.native + stake_payment
@@ -1184,7 +1181,7 @@ file_dispute:
     uncover 4
     swap
     replace2 90
-    // agentid.py:425
+    // agentid.py:426
     // record.dispute_count = arc4.UInt64(record.dispute_count.native + 1)
     dup
     pushint 74
@@ -1193,7 +1190,7 @@ file_dispute:
     +
     itob
     replace2 74
-    // agentid.py:426
+    // agentid.py:427
     // record.dispute_volume = arc4.UInt64(record.dispute_volume.native + tx_amount.native)
     dup
     pushint 82
@@ -1202,11 +1199,11 @@ file_dispute:
     +
     itob
     replace2 82
-    // agentid.py:427
+    // agentid.py:428
     // record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:429
+    // agentid.py:430
     // self.agents[disputed] = record.copy()
     dig 2
     box_del
@@ -1214,7 +1211,7 @@ file_dispute:
     uncover 2
     swap
     box_put
-    // agentid.py:381
+    // agentid.py:382
     // @arc4.abimethod
     bytec 7 // 0x151f7c75
     swap
@@ -1228,7 +1225,7 @@ file_dispute:
 resolve_dispute:
     pushbytes ""
     dupn 6
-    // agentid.py:432
+    // agentid.py:433
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1242,7 +1239,7 @@ resolve_dispute:
     intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // agentid.py:443
+    // agentid.py:444
     // assert Txn.sender == self.admin.value, "admin only"
     txn Sender
     intc_0 // 0
@@ -1251,12 +1248,12 @@ resolve_dispute:
     assert // check self.admin exists
     ==
     assert // admin only
-    // agentid.py:445
+    // agentid.py:446
     // dispute_key = op.itob(dispute_id.native)
     swap
     btoi
     itob
-    // agentid.py:446
+    // agentid.py:447
     // assert self.disputes.maybe(dispute_key)[1], "dispute not found"
     bytec 9 // 0x64705f
     swap
@@ -1267,11 +1264,11 @@ resolve_dispute:
     box_len
     bury 1
     assert // dispute not found
-    // agentid.py:447
+    // agentid.py:448
     // dispute = self.disputes.maybe(dispute_key)[0].copy()
     box_get
     pop
-    // agentid.py:448
+    // agentid.py:449
     // assert not dispute.resolved.native, "already resolved"
     dup
     pushint 704
@@ -1284,12 +1281,12 @@ resolve_dispute:
     getbit
     !
     assert // already resolved
-    // agentid.py:450
+    // agentid.py:451
     // dispute.resolved = arc4.Bool(True)
     pushint 704
     intc_1 // 1
     setbit
-    // agentid.py:451
+    // agentid.py:452
     // dispute.upheld = upheld
     swap
     intc_0 // 0
@@ -1300,12 +1297,12 @@ resolve_dispute:
     uncover 2
     setbit
     dupn 2
-    // agentid.py:453
+    // agentid.py:454
     // disputed = Account(dispute.disputed_agent.bytes)
     extract 32 32
     dup
     cover 2
-    // agentid.py:454
+    // agentid.py:455
     // assert self.agents.maybe(disputed)[1], "disputed agent not found"
     bytec_0 // 0x61675f
     swap
@@ -1316,13 +1313,13 @@ resolve_dispute:
     box_len
     bury 1
     assert // disputed agent not found
-    // agentid.py:455
+    // agentid.py:456
     // record = self.agents.maybe(disputed)[0].copy()
     box_get
     pop
     dup
     cover 2
-    // agentid.py:457-458
+    // agentid.py:458-459
     // # Release pending stake lock
     // if record.pending_dispute_stake.native >= dispute.stake_locked.native:
     pushint 90
@@ -1335,11 +1332,11 @@ resolve_dispute:
     cover 2
     >=
     bz resolve_dispute_after_if_else@3
-    // agentid.py:460
+    // agentid.py:461
     // record.pending_dispute_stake.native - dispute.stake_locked.native
     dup2
     -
-    // agentid.py:459-461
+    // agentid.py:460-462
     // record.pending_dispute_stake = arc4.UInt64(
     //     record.pending_dispute_stake.native - dispute.stake_locked.native
     // )
@@ -1350,11 +1347,11 @@ resolve_dispute:
     bury 3
 
 resolve_dispute_after_if_else@3:
-    // agentid.py:463
+    // agentid.py:464
     // if upheld.native:
     dig 6
     bz resolve_dispute_else_body@10
-    // agentid.py:464-467
+    // agentid.py:465-468
     // # Penalty: deduct proportional impact from agent's dispute ratio
     // # (already captured in dispute_count and dispute_volume)
     // # Slash agent's stake proportionally
@@ -1364,7 +1361,7 @@ resolve_dispute_after_if_else@3:
     extract_uint64
     dup
     bury 16
-    // agentid.py:468
+    // agentid.py:469
     // if slash > record.stake_algo.native:
     dig 3
     pushint 50
@@ -1377,7 +1374,7 @@ resolve_dispute_after_if_else@3:
     bury 15
 
 resolve_dispute_after_if_else@6:
-    // agentid.py:470
+    // agentid.py:471
     // record.stake_algo = arc4.UInt64(record.stake_algo.native - slash)
     dig 13
     dig 15
@@ -1390,7 +1387,7 @@ resolve_dispute_after_if_else@6:
     replace2 50
     dup
     bury 5
-    // agentid.py:471
+    // agentid.py:472
     // if record.xalgo_balance.native >= slash:
     pushint 58
     extract_uint64
@@ -1398,7 +1395,7 @@ resolve_dispute_after_if_else@6:
     bury 14
     <=
     bz resolve_dispute_else_body@8
-    // agentid.py:472
+    // agentid.py:473
     // record.xalgo_balance = arc4.UInt64(record.xalgo_balance.native - slash)
     dig 11
     dig 15
@@ -1410,12 +1407,12 @@ resolve_dispute_after_if_else@6:
     bury 3
 
 resolve_dispute_after_if_else@16:
-    // agentid.py:492
+    // agentid.py:493
     // record.score_cached_at_block = arc4.UInt64(0)
     dig 2
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:493
+    // agentid.py:494
     // self.agents[disputed] = record.copy()
     dig 4
     dup
@@ -1423,18 +1420,18 @@ resolve_dispute_after_if_else@16:
     pop
     swap
     box_put
-    // agentid.py:494
+    // agentid.py:495
     // self.disputes[dispute_key] = dispute.copy()
     dig 7
     dig 6
     box_put
-    // agentid.py:432
+    // agentid.py:433
     // @arc4.abimethod
     intc_1 // 1
     return
 
 resolve_dispute_else_body@8:
-    // agentid.py:474
+    // agentid.py:475
     // record.xalgo_balance = arc4.UInt64(0)
     dig 2
     bytec_1 // 0x0000000000000000
@@ -1443,7 +1440,7 @@ resolve_dispute_else_body@8:
     b resolve_dispute_after_if_else@16
 
 resolve_dispute_else_body@10:
-    // agentid.py:476-477
+    // agentid.py:477-478
     // # Invalid dispute: slash 50% of locked stake, send to disputed agent
     // slash_amount = (dispute.stake_locked.native * UInt64(DISPUTE_SLASH_PERCENT)) // UInt64(100)
     dup
@@ -1452,7 +1449,7 @@ resolve_dispute_else_body@10:
     intc_3 // 100
     /
     bury 13
-    // agentid.py:478-479
+    // agentid.py:479-480
     // # Remove penalty from dispute_count since dispute was invalid
     // if record.dispute_count.native > UInt64(0):
     dig 2
@@ -1461,7 +1458,7 @@ resolve_dispute_else_body@10:
     dup
     bury 12
     bz resolve_dispute_after_if_else@12
-    // agentid.py:480
+    // agentid.py:481
     // record.dispute_count = arc4.UInt64(record.dispute_count.native - 1)
     dig 10
     intc_1 // 1
@@ -1473,7 +1470,7 @@ resolve_dispute_else_body@10:
     bury 3
 
 resolve_dispute_after_if_else@12:
-    // agentid.py:481
+    // agentid.py:482
     // if record.dispute_volume.native >= dispute.tx_amount.native:
     dig 2
     pushint 82
@@ -1487,12 +1484,12 @@ resolve_dispute_after_if_else@12:
     bury 11
     >=
     bz resolve_dispute_after_if_else@14
-    // agentid.py:483
+    // agentid.py:484
     // record.dispute_volume.native - dispute.tx_amount.native
     dig 9
     dig 9
     -
-    // agentid.py:482-484
+    // agentid.py:483-485
     // record.dispute_volume = arc4.UInt64(
     //     record.dispute_volume.native - dispute.tx_amount.native
     // )
@@ -1503,7 +1500,7 @@ resolve_dispute_after_if_else@12:
     bury 3
 
 resolve_dispute_after_if_else@14:
-    // agentid.py:485-490
+    // agentid.py:486-491
     // # Send slashed funds to the disputed agent as compensation
     // itxn.Payment(
     //     receiver=disputed,
@@ -1515,16 +1512,16 @@ resolve_dispute_after_if_else@14:
     itxn_field Amount
     dig 4
     itxn_field Receiver
-    // agentid.py:485-486
+    // agentid.py:486-487
     // # Send slashed funds to the disputed agent as compensation
     // itxn.Payment(
     intc_1 // pay
     itxn_field TypeEnum
-    // agentid.py:489
+    // agentid.py:490
     // fee=UInt64(1000),
     intc 4 // 1000
     itxn_field Fee
-    // agentid.py:485-490
+    // agentid.py:486-491
     // # Send slashed funds to the disputed agent as compensation
     // itxn.Payment(
     //     receiver=disputed,
@@ -1537,7 +1534,7 @@ resolve_dispute_after_if_else@14:
 
 // agentid.AgentIDContract.endorse_agent[routing]() -> void:
 endorse_agent:
-    // agentid.py:500
+    // agentid.py:501
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1552,22 +1549,22 @@ endorse_agent:
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // agentid.py:511
+    // agentid.py:512
     // endorser = Txn.sender
     txn Sender
-    // agentid.py:512
+    // agentid.py:513
     // endorsee_account = Account(endorsee.bytes)
     intc_2 // 32
     uncover 3
     ==
     assert // Address length is 32 bytes
-    // agentid.py:514
+    // agentid.py:515
     // assert endorser != endorsee_account, "cannot self-endorse"
     dup
     dig 3
     !=
     assert // cannot self-endorse
-    // agentid.py:516
+    // agentid.py:517
     // assert self.agents.maybe(endorser)[1], "endorser not registered"
     bytec_0 // 0x61675f
     dig 1
@@ -1576,7 +1573,7 @@ endorse_agent:
     box_len
     bury 1
     assert // endorser not registered
-    // agentid.py:517
+    // agentid.py:518
     // assert self.agents.maybe(endorsee_account)[1], "endorsee not registered"
     bytec_0 // 0x61675f
     dig 4
@@ -1585,18 +1582,18 @@ endorse_agent:
     box_len
     bury 1
     assert // endorsee not registered
-    // agentid.py:518
+    // agentid.py:519
     // er_record = self.agents.maybe(endorser)[0].copy()
     swap
     box_get
     pop
-    // agentid.py:519
+    // agentid.py:520
     // ee_record = self.agents.maybe(endorsee_account)[0].copy()
     dig 1
     box_get
     pop
-    cover 4
-    // agentid.py:521-522
+    cover 3
+    // agentid.py:522-523
     // # Check endorser is Verified tier
     // endorser_score = er_record.cached_score.native
     dup
@@ -1604,41 +1601,41 @@ endorse_agent:
     swap
     pushint 123
     extract_uint64
-    // agentid.py:523
+    // agentid.py:524
     // assert endorser_score >= UInt64(ENDORSEMENT_MIN_SCORE), "endorser must be Verified tier"
     dup
     pushint 80
     >=
     assert // endorser must be Verified tier
-    // agentid.py:525-526
+    // agentid.py:526-527
     // # Verify stake payment
     // payment = op.GTxn.amount(Txn.group_index - 1)
     txn GroupIndex
     intc_1 // 1
     -
     gtxns Amount
-    // agentid.py:527
+    // agentid.py:528
     // assert payment >= stake_amount.native, "stake payment mismatch"
-    uncover 5
+    uncover 6
     btoi
     dig 1
     <=
     assert // stake payment mismatch
-    // agentid.py:529-530
+    // agentid.py:530-531
     // # Endorsement key = endorser_bytes + endorsee_bytes
     // endorsement_key = endorser.bytes + endorsee_account.bytes
     uncover 4
     uncover 6
     concat
-    // agentid.py:535
+    // agentid.py:536
     // stake_amount=arc4.UInt64(payment),
     dig 1
     itob
-    // agentid.py:537
+    // agentid.py:538
     // endorsed_at_block=arc4.UInt64(Global.round),
     global Round
     itob
-    // agentid.py:532-539
+    // agentid.py:533-540
     // endorsement = EndorsementRecord(
     //     endorser=arc4.Address(endorser.bytes),
     //     endorsee=arc4.Address(endorsee_account.bytes),
@@ -1654,10 +1651,10 @@ endorse_agent:
     concat
     swap
     concat
-    // agentid.py:538
+    // agentid.py:539
     // active=arc4.Bool(True),
     pushbytes 0x80
-    // agentid.py:532-539
+    // agentid.py:533-540
     // endorsement = EndorsementRecord(
     //     endorser=arc4.Address(endorser.bytes),
     //     endorsee=arc4.Address(endorsee_account.bytes),
@@ -1667,27 +1664,23 @@ endorse_agent:
     //     active=arc4.Bool(True),
     // )
     concat
-    // agentid.py:540
+    // agentid.py:541
     // self.endorsements[endorsement_key] = endorsement.copy()
-    pushbytes 0x656e5f
-    uncover 2
-    concat
-    swap
     box_put
-    // agentid.py:542-544
+    // agentid.py:543-545
     // # Update endorsee's aggregate endorsement score
     // # endorsement_score += (stake * endorser_score / 100) / 1_000_000 (normalized)
     // contribution = (payment * endorser_score) // UInt64(100)
     *
     intc_3 // 100
     /
-    // agentid.py:546
+    // agentid.py:547
     // ee_record.endorsement_score.native + contribution
     dig 2
     pushint 66
     extract_uint64
     +
-    // agentid.py:545-547
+    // agentid.py:546-548
     // ee_record.endorsement_score = arc4.UInt64(
     //     ee_record.endorsement_score.native + contribution
     // )
@@ -1695,17 +1688,17 @@ endorse_agent:
     uncover 2
     swap
     replace2 66
-    // agentid.py:548
+    // agentid.py:549
     // ee_record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:549
+    // agentid.py:550
     // self.agents[endorsee_account] = ee_record.copy()
     dig 1
     box_del
     pop
     box_put
-    // agentid.py:500
+    // agentid.py:501
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -1713,7 +1706,7 @@ endorse_agent:
 
 // agentid.AgentIDContract.set_sandbox_certified[routing]() -> void:
 set_sandbox_certified:
-    // agentid.py:555
+    // agentid.py:556
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1728,7 +1721,7 @@ set_sandbox_certified:
     pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // agentid.py:565
+    // agentid.py:566
     // assert Txn.sender == self.sandbox_authority.value, "sandbox authority only"
     txn Sender
     intc_0 // 0
@@ -1737,13 +1730,13 @@ set_sandbox_certified:
     assert // check self.sandbox_authority exists
     ==
     assert // sandbox authority only
-    // agentid.py:567
+    // agentid.py:568
     // agent_account = Account(agent.bytes)
     intc_2 // 32
     uncover 2
     ==
     assert // Address length is 32 bytes
-    // agentid.py:568
+    // agentid.py:569
     // assert self.agents.maybe(agent_account)[1], "agent not registered"
     bytec_0 // 0x61675f
     uncover 2
@@ -1752,22 +1745,22 @@ set_sandbox_certified:
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:569
+    // agentid.py:570
     // record = self.agents.maybe(agent_account)[0].copy()
     dup
     box_get
     pop
-    // agentid.py:570
+    // agentid.py:571
     // record.sandbox_scenarios_passed = scenarios_passed
     dig 2
     replace2 98
-    // agentid.py:572
+    // agentid.py:573
     // scenarios_passed.native >= UInt64(SANDBOX_FULL_CERT_SCENARIOS)
     uncover 2
     btoi
     pushint 3
     >=
-    // agentid.py:571-573
+    // agentid.py:572-574
     // record.sandbox_certified = arc4.Bool(
     //     scenarios_passed.native >= UInt64(SANDBOX_FULL_CERT_SCENARIOS)
     // )
@@ -1780,17 +1773,17 @@ set_sandbox_certified:
     intc 6 // 848
     swap
     setbit
-    // agentid.py:574
+    // agentid.py:575
     // record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:575
+    // agentid.py:576
     // self.agents[agent_account] = record.copy()
     dig 1
     box_del
     pop
     box_put
-    // agentid.py:555
+    // agentid.py:556
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -1798,7 +1791,7 @@ set_sandbox_certified:
 
 // agentid.AgentIDContract.set_euro_attestation[routing]() -> void:
 set_euro_attestation:
-    // agentid.py:581
+    // agentid.py:582
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1807,7 +1800,7 @@ set_euro_attestation:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:587
+    // agentid.py:588
     // assert Txn.sender == self.euro_oracle.value, "euro oracle only"
     txn Sender
     intc_0 // 0
@@ -1816,12 +1809,12 @@ set_euro_attestation:
     assert // check self.euro_oracle exists
     ==
     assert // euro oracle only
-    // agentid.py:589
+    // agentid.py:590
     // agent_account = Account(agent.bytes)
     intc_2 // 32
     ==
     assert // Address length is 32 bytes
-    // agentid.py:590
+    // agentid.py:591
     // assert self.agents.maybe(agent_account)[1], "agent not registered"
     bytec_0 // 0x61675f
     swap
@@ -1830,27 +1823,27 @@ set_euro_attestation:
     box_len
     bury 1
     assert // agent not registered
-    // agentid.py:591
+    // agentid.py:592
     // record = self.agents.maybe(agent_account)[0].copy()
     dup
     box_get
     pop
-    // agentid.py:592
+    // agentid.py:593
     // record.euro_attested = arc4.Bool(True)
     pushint 849
     intc_1 // 1
     setbit
-    // agentid.py:593
+    // agentid.py:594
     // record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:594
+    // agentid.py:595
     // self.agents[agent_account] = record.copy()
     dig 1
     box_del
     pop
     box_put
-    // agentid.py:581
+    // agentid.py:582
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -1859,7 +1852,7 @@ set_euro_attestation:
 // agentid.AgentIDContract.genesis_initialize[routing]() -> void:
 genesis_initialize:
     intc_0 // 0
-    // agentid.py:600
+    // agentid.py:601
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1881,7 +1874,7 @@ genesis_initialize:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:612
+    // agentid.py:613
     // assert Txn.sender == self.admin.value, "admin only"
     txn Sender
     intc_0 // 0
@@ -1890,7 +1883,7 @@ genesis_initialize:
     assert // check self.admin exists
     ==
     assert // admin only
-    // agentid.py:613
+    // agentid.py:614
     // expiry = Global.round + UInt64(GENESIS_DECAY_BLOCKS)
     global Round
     intc 8 // 200000
@@ -1900,14 +1893,14 @@ genesis_initialize:
     swap
 
 genesis_initialize_for_body@2:
-    // agentid.py:616
+    // agentid.py:617
     // member = Account(member_addr.bytes)
     dup
     len
     intc_2 // 32
     ==
     assert // Address length is 32 bytes
-    // agentid.py:617
+    // agentid.py:618
     // if self.agents.maybe(member)[1]:
     bytec_0 // 0x61675f
     swap
@@ -1917,26 +1910,26 @@ genesis_initialize_for_body@2:
     box_len
     bury 1
     bz genesis_initialize_after_if_else@4
-    // agentid.py:618
+    // agentid.py:619
     // record = self.agents.maybe(member)[0].copy()
     dig 4
     dup
     box_get
     pop
-    // agentid.py:619
+    // agentid.py:620
     // record.genesis_score = arc4.UInt64(GENESIS_SCORE)
     pushbytes 0x0000000000000032
     replace2 107
-    // agentid.py:620
+    // agentid.py:621
     // record.genesis_expiry_block = arc4.UInt64(expiry)
     dig 3
     itob
     replace2 115
-    // agentid.py:621
+    // agentid.py:622
     // record.score_cached_at_block = arc4.UInt64(0)
     bytec_1 // 0x0000000000000000
     replace2 131
-    // agentid.py:622
+    // agentid.py:623
     // self.agents[member] = record.copy()
     dig 1
     box_del
@@ -1944,11 +1937,11 @@ genesis_initialize_for_body@2:
     box_put
 
 genesis_initialize_after_if_else@4:
-    // agentid.py:615
+    // agentid.py:616
     // for member_addr in (member1, member2, member3):
     dup
     switch genesis_initialize_for_header_1@6 genesis_initialize_for_header_2@7
-    // agentid.py:600
+    // agentid.py:601
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -1968,7 +1961,7 @@ genesis_initialize_for_header_1@6:
 
 // agentid.AgentIDContract.update_admin[routing]() -> void:
 update_admin:
-    // agentid.py:624
+    // agentid.py:625
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -1977,7 +1970,7 @@ update_admin:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:627
+    // agentid.py:628
     // assert Txn.sender == self.admin.value, "admin only"
     txn Sender
     intc_0 // 0
@@ -1986,7 +1979,7 @@ update_admin:
     assert // check self.admin exists
     ==
     assert // admin only
-    // agentid.py:628
+    // agentid.py:629
     // self.admin.value = Account(new_admin.bytes)
     intc_2 // 32
     ==
@@ -1994,7 +1987,7 @@ update_admin:
     bytec_3 // "admin"
     swap
     app_global_put
-    // agentid.py:624
+    // agentid.py:625
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -2002,7 +1995,7 @@ update_admin:
 
 // agentid.AgentIDContract.update_euro_oracle[routing]() -> void:
 update_euro_oracle:
-    // agentid.py:630
+    // agentid.py:631
     // @arc4.abimethod
     txna ApplicationArgs 1
     dup
@@ -2011,7 +2004,7 @@ update_euro_oracle:
     intc_2 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // agentid.py:633
+    // agentid.py:634
     // assert Txn.sender == self.admin.value, "admin only"
     txn Sender
     intc_0 // 0
@@ -2020,7 +2013,7 @@ update_euro_oracle:
     assert // check self.admin exists
     ==
     assert // admin only
-    // agentid.py:634
+    // agentid.py:635
     // self.euro_oracle.value = Account(new_oracle.bytes)
     intc_2 // 32
     ==
@@ -2028,7 +2021,7 @@ update_euro_oracle:
     bytec 6 // "euro_oracle"
     swap
     app_global_put
-    // agentid.py:630
+    // agentid.py:631
     // @arc4.abimethod
     intc_1 // 1
     return
@@ -2036,7 +2029,7 @@ update_euro_oracle:
 
 // agentid.AgentIDContract._compute_score(record: bytes, current_block: uint64) -> uint64, uint64, uint64, uint64, uint64, uint64, bytes:
 _compute_score:
-    // agentid.py:640-645
+    // agentid.py:641-646
     // @subroutine
     // def _compute_score(
     //     self,
@@ -2046,7 +2039,7 @@ _compute_score:
     proto 2 7
     pushbytes ""
     dupn 14
-    // agentid.py:652
+    // agentid.py:653
     // denom1 = record.settlement_count.native + UInt64(1)
     frame_dig -2
     pushint 2
@@ -2055,7 +2048,7 @@ _compute_score:
     intc_1 // 1
     +
     dup
-    // agentid.py:653
+    // agentid.py:654
     // s1 = (record.confirmed_settlements.native * UInt64(100)) // denom1
     frame_dig -2
     pushint 10
@@ -2064,7 +2057,7 @@ _compute_score:
     *
     swap
     /
-    // agentid.py:655-658
+    // agentid.py:656-659
     // # --- Signal 2: Counterparty Diversity (20%) ---
     // # Soft-cap at MAX_DIVERSITY_COUNTERPARTIES with square-root scaling
     // # score = min(100, sqrt(unique) * 10)  → 100 unique → score 100
@@ -2073,45 +2066,45 @@ _compute_score:
     pushint 26
     extract_uint64
     dup
-    // agentid.py:659
+    // agentid.py:660
     // if unique > UInt64(MAX_DIVERSITY_COUNTERPARTIES):
     intc_3 // 100
     >
     bz _compute_score_after_if_else@2
-    // agentid.py:660
+    // agentid.py:661
     // unique = UInt64(MAX_DIVERSITY_COUNTERPARTIES)
     intc_3 // 100
     frame_bury 18
 
 _compute_score_after_if_else@2:
-    // agentid.py:821
+    // agentid.py:822
     // if n == UInt64(0):
     frame_dig 18
     bnz _compute_score_after_if_else@39
-    // agentid.py:822
+    // agentid.py:823
     // return UInt64(0)
     intc_0 // 0
 
 _compute_score_after_inlined_agentid.AgentIDContract._isqrt@42:
-    // agentid.py:661-662
+    // agentid.py:662-663
     // # Integer sqrt approximation: isqrt(x) via Newton's method
     // s2 = self._isqrt(unique) * UInt64(10)
     pushint 10
     *
     dup
     frame_bury 6
-    // agentid.py:663
+    // agentid.py:664
     // if s2 > UInt64(100):
     intc_3 // 100
     >
     bz _compute_score_after_if_else@4
-    // agentid.py:664
+    // agentid.py:665
     // s2 = UInt64(100)
     intc_3 // 100
     frame_bury 6
 
 _compute_score_after_if_else@4:
-    // agentid.py:666-669
+    // agentid.py:667-670
     // # --- Signal 3: Time-Weighted Activity (20%) ---
     // # Penalise long inactivity. Full score if active in last 1440 blocks.
     // # Score decays linearly to 0 at DECAY_HALF_LIFE_DAYS * BLOCKS_PER_SCORING_DAY.
@@ -2124,20 +2117,20 @@ _compute_score_after_if_else@4:
     -
     dup
     frame_bury 0
-    // agentid.py:670
+    // agentid.py:671
     // max_idle = UInt64(DECAY_HALF_LIFE_DAYS * BLOCKS_PER_SCORING_DAY)
     intc 7 // 100800
-    // agentid.py:671
+    // agentid.py:672
     // if blocks_since_activity >= max_idle:
     >=
     bz _compute_score_else_body@6
-    // agentid.py:672
+    // agentid.py:673
     // s3 = UInt64(0)
     intc_0 // 0
     frame_bury 7
 
 _compute_score_after_if_else@7:
-    // agentid.py:676-677
+    // agentid.py:677-678
     // # Additionally factor in time-weighted volume for agents with real history
     // if record.time_weighted_volume.native > UInt64(0) and record.total_volume.native > UInt64(0):
     frame_dig -2
@@ -2152,37 +2145,37 @@ _compute_score_after_if_else@7:
     dup
     frame_bury 11
     bz _compute_score_after_if_else@12
-    // agentid.py:678
+    // agentid.py:679
     // tw_ratio = (record.time_weighted_volume.native * UInt64(100)) // (
     frame_dig 10
     intc_3 // 100
     *
-    // agentid.py:679
+    // agentid.py:680
     // record.total_volume.native * UInt64(1000) + UInt64(1)
     frame_dig 11
     intc 4 // 1000
     *
     intc_1 // 1
     +
-    // agentid.py:678-680
+    // agentid.py:679-681
     // tw_ratio = (record.time_weighted_volume.native * UInt64(100)) // (
     //     record.total_volume.native * UInt64(1000) + UInt64(1)
     // )
     /
     dup
     frame_bury 14
-    // agentid.py:681
+    // agentid.py:682
     // if tw_ratio > UInt64(100):
     intc_3 // 100
     >
     bz _compute_score_after_if_else@11
-    // agentid.py:682
+    // agentid.py:683
     // tw_ratio = UInt64(100)
     intc_3 // 100
     frame_bury 14
 
 _compute_score_after_if_else@11:
-    // agentid.py:683-684
+    // agentid.py:684-685
     // # Blend: 70% recency score + 30% volume consistency
     // s3 = (s3 * UInt64(70) + tw_ratio * UInt64(30)) // UInt64(100)
     frame_dig 7
@@ -2197,36 +2190,36 @@ _compute_score_after_if_else@11:
     frame_bury 7
 
 _compute_score_after_if_else@12:
-    // agentid.py:690
+    // agentid.py:691
     // es = record.endorsement_score.native
     frame_dig -2
     pushint 66
     extract_uint64
     dup
     frame_bury 2
-    // agentid.py:686-689
+    // agentid.py:687-690
     // # --- Signal 4: Stake-Weighted Endorsement (20%) ---
     // # endorsement_score stored as sum(stake * endorser_score / 100)
     // # Normalize to 0–100: cap at 100_000_000 (= 1000 ALGO × score 100)
     // max_endorsement = UInt64(100_000_000_000)  # 100,000 ALGO at max score
     intc 9 // 100000000000
-    // agentid.py:691
+    // agentid.py:692
     // if es >= max_endorsement:
     >=
     bz _compute_score_else_body@14
-    // agentid.py:692
+    // agentid.py:693
     // s4 = UInt64(100)
     intc_3 // 100
     frame_bury 8
 
 _compute_score_after_if_else@15:
-    // agentid.py:696-698
+    // agentid.py:697-699
     // # --- Signal 5: Dispute Ratio (10%) ---
     // # Score decreases proportionally with dispute rate
     // s5 = UInt64(100)
     intc_3 // 100
     frame_bury 9
-    // agentid.py:699
+    // agentid.py:700
     // if record.dispute_count.native > UInt64(0) and record.settlement_count.native > UInt64(0):
     frame_dig -2
     pushint 74
@@ -2236,7 +2229,7 @@ _compute_score_after_if_else@15:
     bz _compute_score_after_if_else@20
     frame_dig 15
     bz _compute_score_after_if_else@20
-    // agentid.py:700-701
+    // agentid.py:701-702
     // # Rule B: dispute weight = dispute_amount / total_volume (capped at 1)
     // dispute_ratio = (record.dispute_volume.native * UInt64(100)) // (
     frame_dig -2
@@ -2244,14 +2237,14 @@ _compute_score_after_if_else@15:
     extract_uint64
     intc_3 // 100
     *
-    // agentid.py:702
+    // agentid.py:703
     // record.total_volume.native + UInt64(1)
     frame_dig -2
     pushint 18
     extract_uint64
     intc_1 // 1
     +
-    // agentid.py:700-703
+    // agentid.py:701-704
     // # Rule B: dispute weight = dispute_amount / total_volume (capped at 1)
     // dispute_ratio = (record.dispute_volume.native * UInt64(100)) // (
     //     record.total_volume.native + UInt64(1)
@@ -2259,18 +2252,18 @@ _compute_score_after_if_else@15:
     /
     dup
     frame_bury 1
-    // agentid.py:704
+    // agentid.py:705
     // if dispute_ratio > UInt64(100):
     intc_3 // 100
     >
     bz _compute_score_after_if_else@19
-    // agentid.py:705
+    // agentid.py:706
     // dispute_ratio = UInt64(100)
     intc_3 // 100
     frame_bury 1
 
 _compute_score_after_if_else@19:
-    // agentid.py:706
+    // agentid.py:707
     // s5 = UInt64(100) - dispute_ratio
     intc_3 // 100
     frame_dig 1
@@ -2278,12 +2271,12 @@ _compute_score_after_if_else@19:
     frame_bury 9
 
 _compute_score_after_if_else@20:
-    // agentid.py:708-709
+    // agentid.py:709-710
     // # Genesis score contribution (decays over GENESIS_DECAY_BLOCKS)
     // genesis_bonus = UInt64(0)
     intc_0 // 0
     frame_bury 4
-    // agentid.py:710
+    // agentid.py:711
     // if record.genesis_score.native > UInt64(0) and record.genesis_expiry_block.native > current_block:
     frame_dig -2
     pushint 107
@@ -2299,12 +2292,12 @@ _compute_score_after_if_else@20:
     frame_dig -1
     >
     bz _compute_score_after_if_else@25
-    // agentid.py:711
+    // agentid.py:712
     // blocks_left = record.genesis_expiry_block.native - current_block
     frame_dig 13
     frame_dig -1
     -
-    // agentid.py:712
+    // agentid.py:713
     // genesis_bonus = (record.genesis_score.native * blocks_left) // UInt64(GENESIS_DECAY_BLOCKS)
     frame_dig 5
     dup
@@ -2314,7 +2307,7 @@ _compute_score_after_if_else@20:
     /
     dup
     frame_bury 4
-    // agentid.py:713
+    // agentid.py:714
     // if genesis_bonus > record.genesis_score.native:
     <
     bz _compute_score_after_if_else@25
@@ -2322,57 +2315,57 @@ _compute_score_after_if_else@20:
     frame_bury 4
 
 _compute_score_after_if_else@25:
-    // agentid.py:718
+    // agentid.py:719
     // s1 * UInt64(WEIGHT_FINALITY)
     frame_dig 17
     pushint 25
     *
-    // agentid.py:719
+    // agentid.py:720
     // + s2 * UInt64(WEIGHT_DIVERSITY)
     frame_dig 6
     pushint 20
     *
-    // agentid.py:718-719
+    // agentid.py:719-720
     // s1 * UInt64(WEIGHT_FINALITY)
     // + s2 * UInt64(WEIGHT_DIVERSITY)
     +
-    // agentid.py:720
+    // agentid.py:721
     // + s3 * UInt64(WEIGHT_DECAY)
     frame_dig 7
     pushint 20
     *
-    // agentid.py:718-720
+    // agentid.py:719-721
     // s1 * UInt64(WEIGHT_FINALITY)
     // + s2 * UInt64(WEIGHT_DIVERSITY)
     // + s3 * UInt64(WEIGHT_DECAY)
     +
-    // agentid.py:721
+    // agentid.py:722
     // + s4 * UInt64(WEIGHT_ENDORSEMENT)
     frame_dig 8
     pushint 20
     *
-    // agentid.py:718-721
+    // agentid.py:719-722
     // s1 * UInt64(WEIGHT_FINALITY)
     // + s2 * UInt64(WEIGHT_DIVERSITY)
     // + s3 * UInt64(WEIGHT_DECAY)
     // + s4 * UInt64(WEIGHT_ENDORSEMENT)
     +
-    // agentid.py:722
+    // agentid.py:723
     // + s5 * UInt64(WEIGHT_DISPUTE)
     frame_dig 9
     pushint 10
     *
-    // agentid.py:718-722
+    // agentid.py:719-723
     // s1 * UInt64(WEIGHT_FINALITY)
     // + s2 * UInt64(WEIGHT_DIVERSITY)
     // + s3 * UInt64(WEIGHT_DECAY)
     // + s4 * UInt64(WEIGHT_ENDORSEMENT)
     // + s5 * UInt64(WEIGHT_DISPUTE)
     +
-    // agentid.py:723
+    // agentid.py:724
     // ) // UInt64(100)
     intc_3 // 100
-    // agentid.py:716-723
+    // agentid.py:717-724
     // # --- Weighted sum ---
     // weighted = (
     //     s1 * UInt64(WEIGHT_FINALITY)
@@ -2382,56 +2375,56 @@ _compute_score_after_if_else@25:
     //     + s5 * UInt64(WEIGHT_DISPUTE)
     // ) // UInt64(100)
     /
-    // agentid.py:725-726
+    // agentid.py:726-727
     // # Add genesis bonus (additive, up to its declared value)
     // final_score = weighted + genesis_bonus
     frame_dig 4
     +
     frame_bury 3
-    // agentid.py:728-729
+    // agentid.py:729-730
     // # Penalty: −15 per upheld dispute flag
     // if record.dispute_count.native > UInt64(0):
     frame_dig 12
     bz _compute_score_after_if_else@32
-    // agentid.py:730
+    // agentid.py:731
     // dispute_ratio_check = (record.dispute_count.native * UInt64(100)) // (
     frame_dig 12
     intc_3 // 100
     *
-    // agentid.py:730-732
+    // agentid.py:731-733
     // dispute_ratio_check = (record.dispute_count.native * UInt64(100)) // (
     //     record.settlement_count.native + UInt64(1)
     // )
     frame_dig 16
     /
-    // agentid.py:733
+    // agentid.py:734
     // if dispute_ratio_check > UInt64(10):  # > 10% dispute rate
     pushint 10
     >
     bz _compute_score_after_if_else@32
-    // agentid.py:735
+    // agentid.py:736
     // if final_score > penalty:
     frame_dig 3
-    // agentid.py:734
+    // agentid.py:735
     // penalty = UInt64(DISPUTE_PENALTY_POINTS)
     pushint 15
-    // agentid.py:735
+    // agentid.py:736
     // if final_score > penalty:
     >
     bz _compute_score_else_body@29
-    // agentid.py:736
+    // agentid.py:737
     // final_score = final_score - penalty
     frame_dig 3
-    // agentid.py:734
+    // agentid.py:735
     // penalty = UInt64(DISPUTE_PENALTY_POINTS)
     pushint 15
-    // agentid.py:736
+    // agentid.py:737
     // final_score = final_score - penalty
     -
     frame_bury 3
 
 _compute_score_after_if_else@32:
-    // agentid.py:740-741
+    // agentid.py:741-742
     // # Sandbox certification bonus: +5 points
     // if record.sandbox_certified.native:
     frame_dig -2
@@ -2444,7 +2437,7 @@ _compute_score_after_if_else@32:
     intc_0 // 0
     getbit
     bz _compute_score_after_if_else@34
-    // agentid.py:742
+    // agentid.py:743
     // final_score = final_score + UInt64(5)
     frame_dig 3
     pushint 5
@@ -2452,20 +2445,20 @@ _compute_score_after_if_else@32:
     frame_bury 3
 
 _compute_score_after_if_else@34:
-    // agentid.py:744-745
+    // agentid.py:745-746
     // # Hard cap
     // if final_score > UInt64(MAX_SCORE):
     frame_dig 3
     intc_3 // 100
     >
     bz _compute_score_after_if_else@36
-    // agentid.py:746
+    // agentid.py:747
     // final_score = UInt64(MAX_SCORE)
     intc_3 // 100
     frame_bury 3
 
 _compute_score_after_if_else@36:
-    // agentid.py:748
+    // agentid.py:749
     // return final_score, s1, s2, s3, s4, s5
     frame_dig 3
     frame_dig 17
@@ -2484,81 +2477,74 @@ _compute_score_after_if_else@36:
     retsub
 
 _compute_score_else_body@29:
-    // agentid.py:738
+    // agentid.py:739
     // final_score = UInt64(0)
     intc_0 // 0
     frame_bury 3
     b _compute_score_after_if_else@32
 
 _compute_score_else_body@14:
-    // agentid.py:694
+    // agentid.py:695
     // s4 = (es * UInt64(100)) // max_endorsement
     frame_dig 2
     intc_3 // 100
     *
-    // agentid.py:686-689
+    // agentid.py:687-690
     // # --- Signal 4: Stake-Weighted Endorsement (20%) ---
     // # endorsement_score stored as sum(stake * endorser_score / 100)
     // # Normalize to 0–100: cap at 100_000_000 (= 1000 ALGO × score 100)
     // max_endorsement = UInt64(100_000_000_000)  # 100,000 ALGO at max score
     intc 9 // 100000000000
-    // agentid.py:694
+    // agentid.py:695
     // s4 = (es * UInt64(100)) // max_endorsement
     /
     frame_bury 8
     b _compute_score_after_if_else@15
 
 _compute_score_else_body@6:
-    // agentid.py:670
+    // agentid.py:671
     // max_idle = UInt64(DECAY_HALF_LIFE_DAYS * BLOCKS_PER_SCORING_DAY)
     intc 7 // 100800
-    // agentid.py:674
+    // agentid.py:675
     // s3 = ((max_idle - blocks_since_activity) * UInt64(100)) // max_idle
     frame_dig 0
     -
     intc_3 // 100
     *
-    // agentid.py:670
+    // agentid.py:671
     // max_idle = UInt64(DECAY_HALF_LIFE_DAYS * BLOCKS_PER_SCORING_DAY)
     intc 7 // 100800
-    // agentid.py:674
+    // agentid.py:675
     // s3 = ((max_idle - blocks_since_activity) * UInt64(100)) // max_idle
     /
     frame_bury 7
     b _compute_score_after_if_else@7
 
 _compute_score_after_if_else@39:
-    // agentid.py:823
+    // agentid.py:824
     // if n < UInt64(4):
     frame_dig 18
     pushint 4
     <
     bz _compute_score_after_if_else@41
-    // agentid.py:824
+    // agentid.py:825
     // return UInt64(1)
     intc_1 // 1
-    // agentid.py:661-662
+    // agentid.py:662-663
     // # Integer sqrt approximation: isqrt(x) via Newton's method
     // s2 = self._isqrt(unique) * UInt64(10)
     b _compute_score_after_inlined_agentid.AgentIDContract._isqrt@42
 
 _compute_score_after_if_else@41:
-    // agentid.py:825-826
+    // agentid.py:826-827
     // # Initial estimate
     // x = n // UInt64(2)
     frame_dig 18
     dup
     pushint 2
     /
-    // agentid.py:827-828
+    // agentid.py:828-829
     // # 8 iterations is sufficient for values up to ~1e18
-    // x = (x + n // x) // UInt64(2)
-    dup2
-    /
-    +
-    pushint 2
-    /
-    // agentid.py:829
     // x = (x + n // x) // UInt64(2)
     dup2
     /
@@ -2602,13 +2588,20 @@ _compute_score_after_if_else@41:
     /
     // agentid.py:835
     // x = (x + n // x) // UInt64(2)
+    dup2
+    /
+    +
+    pushint 2
+    /
+    // agentid.py:836
+    // x = (x + n // x) // UInt64(2)
     swap
     dig 1
     /
     +
     pushint 2
     /
-    // agentid.py:661-662
+    // agentid.py:662-663
     // # Integer sqrt approximation: isqrt(x) via Newton's method
     // s2 = self._isqrt(unique) * UInt64(10)
     b _compute_score_after_inlined_agentid.AgentIDContract._isqrt@42
@@ -2616,7 +2609,7 @@ _compute_score_after_if_else@41:
 
 // agentid.AgentIDContract._build_score_result(record: bytes, is_cached: uint64) -> bytes, bytes:
 _build_score_result:
-    // agentid.py:750-755
+    // agentid.py:751-756
     // @subroutine
     // def _build_score_result(
     //     self,
@@ -2624,7 +2617,7 @@ _build_score_result:
     //     is_cached: bool,
     // ) -> ScoreResult:
     proto 2 2
-    // agentid.py:757
+    // agentid.py:758
     // score = record.cached_score.native
     frame_dig -2
     extract 123 8
@@ -2632,17 +2625,17 @@ _build_score_result:
     pushint 123
     extract_uint64
     dup
-    // agentid.py:789
+    // agentid.py:790
     // if score >= UInt64(TIER_ELITE):
     pushint 95
     >=
     bz _build_score_result_after_if_else@5
-    // agentid.py:790
+    // agentid.py:791
     // return UInt64(4)
     pushint 4
 
 _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
-    // agentid.py:760-761
+    // agentid.py:761-762
     // # Recompute signals for display (cheap since cache is already set)
     // _final, s1, s2, s3, s4, s5 = self._compute_score(record, Global.round)
     frame_dig -2
@@ -2654,7 +2647,7 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     cover 3
     cover 2
     bury 1
-    // agentid.py:765
+    // agentid.py:766
     // tier=arc4.UInt8(tier),
     uncover 5
     itob
@@ -2664,47 +2657,47 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     <=
     assert // overflow
     extract 7 1
-    // agentid.py:766
+    // agentid.py:767
     // signal_finality=arc4.UInt64(s1),
     swap
     itob
-    // agentid.py:767
+    // agentid.py:768
     // signal_diversity=arc4.UInt64(s2),
     uncover 2
     itob
-    // agentid.py:768
+    // agentid.py:769
     // signal_decay=arc4.UInt64(s3),
     uncover 3
     itob
-    // agentid.py:769
+    // agentid.py:770
     // signal_endorsement=arc4.UInt64(s4),
     uncover 4
     itob
-    // agentid.py:770
+    // agentid.py:771
     // signal_dispute=arc4.UInt64(s5),
     uncover 5
     itob
-    // agentid.py:771
+    // agentid.py:772
     // settlement_count=record.settlement_count,
     frame_dig -2
     extract 2 8
-    // agentid.py:772
+    // agentid.py:773
     // dispute_count=record.dispute_count,
     frame_dig -2
     extract 74 8
-    // agentid.py:773
+    // agentid.py:774
     // total_volume=record.total_volume,
     frame_dig -2
     extract 18 8
-    // agentid.py:774
+    // agentid.py:775
     // stake_algo=record.stake_algo,
     frame_dig -2
     extract 50 8
-    // agentid.py:775
+    // agentid.py:776
     // xalgo_balance=record.xalgo_balance,
     frame_dig -2
     extract 58 8
-    // agentid.py:776
+    // agentid.py:777
     // sandbox_certified=record.sandbox_certified,
     frame_dig -2
     intc 6 // 848
@@ -2713,11 +2706,11 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     intc_0 // 0
     uncover 2
     setbit
-    // agentid.py:777
+    // agentid.py:778
     // sandbox_scenarios=record.sandbox_scenarios_passed,
     frame_dig -2
     extract 98 8
-    // agentid.py:778
+    // agentid.py:779
     // euro_attested=record.euro_attested,
     frame_dig -2
     pushint 849
@@ -2726,15 +2719,15 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     intc_0 // 0
     uncover 2
     setbit
-    // agentid.py:779
+    // agentid.py:780
     // genesis_score=record.genesis_score,
     frame_dig -2
     extract 107 8
-    // agentid.py:780
+    // agentid.py:781
     // genesis_expiry_block=record.genesis_expiry_block,
     frame_dig -2
     extract 115 8
-    // agentid.py:781
+    // agentid.py:782
     // caution_flag=record.caution_flag,
     frame_dig -2
     intc 5 // 1113
@@ -2743,17 +2736,17 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     intc_0 // 0
     uncover 2
     setbit
-    // agentid.py:782
+    // agentid.py:783
     // is_cached=arc4.Bool(is_cached),
     bytec_2 // 0x00
     intc_0 // 0
     frame_dig -1
     setbit
-    // agentid.py:783
+    // agentid.py:784
     // last_update_block=record.last_update_block,
     frame_dig -2
     extract 42 8
-    // agentid.py:763-784
+    // agentid.py:764-785
     // return ScoreResult(
     //     score=arc4.UInt64(score),
     //     tier=arc4.UInt8(tier),
@@ -2825,51 +2818,51 @@ _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12:
     retsub
 
 _build_score_result_after_if_else@5:
-    // agentid.py:791
+    // agentid.py:792
     // if score >= UInt64(TIER_VERIFIED):
     frame_dig 1
     pushint 80
     >=
     bz _build_score_result_after_if_else@7
-    // agentid.py:792
+    // agentid.py:793
     // return UInt64(3)
     pushint 3
-    // agentid.py:758
+    // agentid.py:759
     // tier = self._score_to_tier(score)
     b _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12
 
 _build_score_result_after_if_else@7:
-    // agentid.py:793
+    // agentid.py:794
     // if score >= UInt64(TIER_TRUSTED):
     frame_dig 1
     pushint 65
     >=
     bz _build_score_result_after_if_else@9
-    // agentid.py:794
+    // agentid.py:795
     // return UInt64(2)
     pushint 2
-    // agentid.py:758
+    // agentid.py:759
     // tier = self._score_to_tier(score)
     b _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12
 
 _build_score_result_after_if_else@9:
-    // agentid.py:795
+    // agentid.py:796
     // if score >= UInt64(TIER_RELIABLE):
     frame_dig 1
     pushint 40
     >=
     bz _build_score_result_after_if_else@11
-    // agentid.py:796
+    // agentid.py:797
     // return UInt64(1)
     intc_1 // 1
-    // agentid.py:758
+    // agentid.py:759
     // tier = self._score_to_tier(score)
     b _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12
 
 _build_score_result_after_if_else@11:
-    // agentid.py:797
+    // agentid.py:798
     // return UInt64(0)
     intc_0 // 0
-    // agentid.py:758
+    // agentid.py:759
     // tier = self._score_to_tier(score)
     b _build_score_result_after_inlined_agentid.AgentIDContract._score_to_tier@12
